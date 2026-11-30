@@ -5,7 +5,7 @@
  * Manages leads from every supported form plugin. Which tables a lead lives in
  * is decided by DXLEDA_Sources; nothing here names a vendor directly.
  *
- * A lead is identified by the pair (entry_id, source) — entry IDs are only
+ * A lead is identified by the pair (entry_id, source) - entry IDs are only
  * unique within their own form plugin.
  *
  * @package DevXpert_Lead_Dashboard
@@ -179,7 +179,7 @@ class DXLEDA_Leads {
 			}
 		}
 
-		// Count total — wrap in subquery to avoid ONLY_FULL_GROUP_BY issues
+		// Count total - wrap in subquery to avoid ONLY_FULL_GROUP_BY issues
 		// (the inner SELECT has mixed aggregate + non-aggregate columns)
 		// $query is assembled from hardcoded SQL, {$wpdb->prefix} table names and
 		// our own source constants; all user values are bound through prepare().
@@ -329,7 +329,7 @@ class DXLEDA_Leads {
 		$table = DXLEDA_Sources::entries_table( $source );
 
 		// No table for the source, or its form plugin (and therefore its
-		// entries table) is absent — nothing to look up.
+		// entries table) is absent - nothing to look up.
 		if ( ! $table || ! DXLEDA_Sources::is_available( $source ) ) {
 			return 0;
 		}
@@ -486,8 +486,8 @@ class DXLEDA_Leads {
 	 * Flatten a lead's submitted fields into readable label/value pairs.
 	 *
 	 * Shared by every new-lead notification channel (email, Telegram) so the
-	 * two cannot drift apart. Empty values are dropped and array values —
-	 * checkbox groups, multi-selects — are joined into one string.
+	 * two cannot drift apart. Empty values are dropped and array values -
+	 * checkbox groups, multi-selects - are joined into one string.
 	 *
 	 * A list of pairs is returned rather than a label-keyed map because two
 	 * distinct keys can humanize to the same label ("name-1" and "name_1" both

@@ -15,15 +15,15 @@
 | **Stable tag** | 1.3.0 |
 | **License** | [GPLv2 or later](https://www.gnu.org/licenses/gpl-2.0.html) |
 
-*This guide is written in plain language for site owners and sales teams — no coding knowledge needed. Developers: see the [Developer Guide](docs/developer-guide.md).*
+*This guide is written in plain language for site owners and sales teams - no coding knowledge needed. Developers: see the [Developer Guide](docs/developer-guide.md).*
 
 ---
 
 ## Description
 
-**Built to solve a real problem.** A travel agency was collecting leads through their Forminator forms every day — and losing track of them. Spreadsheets got messy fast, and a full CRM was too expensive for what they actually needed. So instead of another monthly subscription, this plugin was born: put every lead in one place, right inside WordPress.
+**Built to solve a real problem.** A travel agency was collecting leads through their Forminator forms every day - and losing track of them. Spreadsheets got messy fast, and a full CRM was too expensive for what they actually needed. So instead of another monthly subscription, this plugin was born: put every lead in one place, right inside WordPress.
 
-Every time someone fills in a form on your website — a contact form, a quote request, an enquiry — that person is a **potential customer** (a "lead"). Normally those submissions just arrive as emails and pile up in an inbox where they are easy to lose.
+Every time someone fills in a form on your website - a contact form, a quote request, an enquiry - that person is a **potential customer** (a "lead"). Normally those submissions just arrive as emails and pile up in an inbox where they are easy to lose.
 
 This plugin collects every form submission in **one dashboard inside WordPress**, and lets you:
 
@@ -43,7 +43,7 @@ Think of it as a simple sales pipeline that lives right inside your WordPress ad
 | Requirement | Details |
 |---|---|
 | A WordPress website | Version 5.0 or newer, with administrator access |
-| A form plugin | [Forminator](https://wordpress.org/plugins/forminator/) *or* [Contact Form 7](https://wordpress.org/plugins/contact-form-7/) — both free; either one is enough, both together work too |
+| A form plugin | [Forminator](https://wordpress.org/plugins/forminator/) *or* [Contact Form 7](https://wordpress.org/plugins/contact-form-7/) - both free; either one is enough, both together work too |
 | PHP 7.4 or newer | Almost all modern hosting has this; your host can confirm |
 
 > **Don't have a form plugin yet?** In your WordPress admin go to **Plugins → Add New Plugin**, search for "Forminator" or "Contact Form 7", then click **Install Now** and **Activate**. Create at least one form and place it on a page.
@@ -73,10 +73,10 @@ Use this if you downloaded the plugin as a `.zip` file (for example from [wordpr
 
 ### After activating
 
-* If Forminator was already collecting submissions, **your existing entries appear straight away** — no import needed.
+* If Forminator was already collecting submissions, **your existing entries appear straight away** - no import needed.
 * Contact Form 7 normally doesn't store submissions at all, so for CF7 forms the dashboard shows **new submissions from this point on**. Older CF7 submissions only exist in your email inbox and can't be recovered.
-* If neither form plugin is active you'll see a notice asking you to activate one — the dashboard stays hidden until you do.
-* Submit a test entry on any supported form — it shows up as a new lead.
+* If neither form plugin is active you'll see a notice asking you to activate one - the dashboard stays hidden until you do.
+* Submit a test entry on any supported form - it shows up as a new lead.
 
 ---
 
@@ -88,16 +88,16 @@ After activation, look at the left admin menu for **Lead Dashboard**. It has thr
 
 | Page | What it's for |
 |---|---|
-| **Dashboard** | The big picture — totals, charts, and recent activity |
+| **Dashboard** | The big picture - totals, charts, and recent activity |
 | **All Leads** | The full list of leads; this is where you'll spend most of your time |
-| **Settings** | Team roles, spam protection, and maintenance tools — administrators only |
+| **Settings** | Team roles, spam protection, and maintenance tools - administrators only |
 
 ### The Dashboard page
 
 The Dashboard gives you an at-a-glance overview:
 
-* **Stat cards** — how many leads you have in total and per status
-* **Charts** — how leads are trending, so you can see busy and quiet periods
+* **Stat cards** - how many leads you have in total and per status
+* **Charts** - how leads are trending, so you can see busy and quiet periods
 * If you use more than one form plugin, leads are labelled with a **source badge** (Forminator or Contact Form 7) so you can tell where each one came from
 
 Use this page for a morning check-in: *How many new leads came in? How many are waiting for a follow-up?*
@@ -112,27 +112,27 @@ Every lead has one status. Change it as your conversation with the person progre
 
 | Status | When to use it |
 |---|---|
-| **New** | Just arrived — nobody has looked at it yet |
+| **New** | Just arrived - nobody has looked at it yet |
 | **Positive** | You've made contact and it looks promising |
 | **Negative** | Not a good fit, or not interested |
-| **Follow Up** | Waiting on something — call them back later |
+| **Follow Up** | Waiting on something - call them back later |
 | **Converted** | 🎉 They became a customer |
 | **Closed** | Finished, no further action needed |
 
-Keeping statuses up to date is the single most useful habit — it means anyone on the team can open the dashboard and instantly see what needs attention.
+Keeping statuses up to date is the single most useful habit - it means anyone on the team can open the dashboard and instantly see what needs attention.
 
 Beyond statuses, each lead supports:
 
-* **Assignment** — give the lead to a team member so it's clear who owns the conversation, and set a **priority**
-* **Feedback** — after you've spoken with the person, leave a rating (**Positive**, **Neutral**, or **Negative**) plus a written note; the whole team's notes stay attached to the lead
-* **Activity timeline** — every assignment and status change is recorded with who did it and when
-* **Bulk actions** — tick several leads and update them in one go
+* **Assignment** - give the lead to a team member so it's clear who owns the conversation, and set a **priority**
+* **Feedback** - after you've spoken with the person, leave a rating (**Positive**, **Neutral**, or **Negative**) plus a written note; the whole team's notes stay attached to the lead
+* **Activity timeline** - every assignment and status change is recorded with who did it and when
+* **Bulk actions** - tick several leads and update them in one go
 
 #### Deleting a test lead
 
 While setting a form up you'll usually submit it once or twice yourself. Those test entries sit in the list like any other lead and count towards your dashboard totals.
 
-Administrators see a **Delete** button next to **View** on every row. It asks you to confirm, then removes the lead for good — including the original form submission, so it won't come back on the next page load. Sales Admins don't get this button.
+Administrators see a **Delete** button next to **View** on every row. It asks you to confirm, then removes the lead for good - including the original form submission, so it won't come back on the next page load. Sales Admins don't get this button.
 
 There is no undo, so read the row before you click. If you only want to tidy up statuses rather than remove anything, use **Settings → Reset statuses** instead.
 
@@ -150,7 +150,7 @@ You probably don't want to give sales staff full administrator access to your we
 
 The plugin provides a WordPress role called **Sales Admin**:
 
-* Sales Admins can see and manage the **Lead Dashboard** — and *nothing else* in your WordPress admin (no plugins, no settings, no pages)
+* Sales Admins can see and manage the **Lead Dashboard** - and *nothing else* in your WordPress admin (no plugins, no settings, no pages)
 * After logging in they land straight on the Lead Dashboard
 * The **Settings** page stays visible to administrators only
 
@@ -159,7 +159,7 @@ Assign the role from **Lead Dashboard → Settings**: pick any existing user and
 ### Exporting leads to a spreadsheet
 
 1. Go to **Lead Dashboard → All Leads**.
-2. (Optional) Apply filters first — the export respects them, so you can export e.g. only "Converted" leads from one form.
+2. (Optional) Apply filters first - the export respects them, so you can export e.g. only "Converted" leads from one form.
 3. Click **Export CSV**.
 
 The file downloads to your computer and includes each lead's details plus the form name, source, and status. Open it with Excel, Google Sheets, or import it into any CRM.
@@ -170,7 +170,7 @@ Instead of waiting until somebody opens WordPress, you can have every new lead p
 
 This is optional and off by default. Setting it up takes about two minutes:
 
-1. On Telegram, message **@BotFather** and send `/newbot`. Follow the prompts and it replies with a **bot token** — a long string like `123456789:AAE...`.
+1. On Telegram, message **@BotFather** and send `/newbot`. Follow the prompts and it replies with a **bot token** - a long string like `123456789:AAE...`.
 2. Get the **chat ID** for wherever you want alerts to land:
    * **Just you:** message **@userinfobot** and it replies with your ID.
    * **Your whole team:** create a Telegram group, add your new bot to it, and use the group's ID (it starts with a minus sign).
@@ -180,7 +180,7 @@ This is optional and off by default. Setting it up takes about two minutes:
 
 Leave the form checkboxes empty to get alerts from every form, or tick specific forms to narrow it down.
 
-> **Note:** Alerts are one-way. You read the lead in Telegram and tap through to the dashboard to change its status or add feedback — the plugin never opens a public endpoint on your site to receive commands back.
+> **Note:** Alerts are one-way. You read the lead in Telegram and tap through to the dashboard to change its status or add feedback - the plugin never opens a public endpoint on your site to receive commands back.
 
 If alerts stop arriving, check the lead's **Activity** panel: failed deliveries are logged there with Telegram's own explanation.
 
@@ -205,13 +205,13 @@ The API can only read. Nothing it exposes can change a lead.
 
 ### Optional: block spam with email verification (OTP)
 
-If a **Forminator** form gets a lot of fake or spam submissions, you can require visitors to **confirm their email address** before their submission is accepted. The visitor receives a one-time 6-digit code by email and must enter it — bots can't, so spam stops. Codes expire in 10 minutes and are rate-limited. *(OTP is currently available for Forminator forms only — not yet for Contact Form 7.)*
+If a **Forminator** form gets a lot of fake or spam submissions, you can require visitors to **confirm their email address** before their submission is accepted. The visitor receives a one-time 6-digit code by email and must enter it - bots can't, so spam stops. Codes expire in 10 minutes and are rate-limited. *(OTP is currently available for Forminator forms only - not yet for Contact Form 7.)*
 
 This is optional and off by default. To set it up you need free SMTP credentials from [Brevo](https://www.brevo.com) (or any SMTP provider):
 
 1. Go to **Lead Dashboard → Settings** (administrators only).
 2. Fill in the SMTP section: host, port, username, and password from your provider (the password is stored encrypted). For Brevo, the host `smtp-relay.brevo.com` and port `587` are pre-filled.
-3. Set the **sender name and email** — what visitors will see in the verification email.
+3. Set the **sender name and email** - what visitors will see in the verification email.
 4. Tick the **forms** that should require verification. Forms you don't tick are unaffected.
 5. Save.
 
@@ -225,43 +225,43 @@ This is optional and off by default. To set it up you need free SMTP credentials
 Yes. The free version of Forminator is all you need.
 
 **Do I need both Forminator and Contact Form 7?**
-No — either one is enough. If you run both, leads from both appear together, each labelled with its source.
+No - either one is enough. If you run both, leads from both appear together, each labelled with its source.
 
 **Will my old submissions show up?**
-Forminator: yes, all stored entries appear immediately. Contact Form 7: no — CF7 never stored them, so only submissions made after installing this plugin are captured.
+Forminator: yes, all stored entries appear immediately. Contact Form 7: no - CF7 never stored them, so only submissions made after installing this plugin are captured.
 
 **Where are my leads stored?**
 Status, feedback, and activity are kept in the plugin's own database tables. Forminator submissions stay in Forminator's tables (never duplicated or moved). Contact Form 7 submissions are stored in the plugin's own tables, because CF7 does not keep them itself.
 
 **Does email verification (OTP) work with Contact Form 7?**
-Not yet — OTP is currently available for Forminator forms only.
+Not yet - OTP is currently available for Forminator forms only.
 
 **Can I reply to a lead from Telegram?**
 No. Alerts are one-way: read the details in Telegram, then tap the link to work the lead in your dashboard. This avoids exposing a public endpoint on your site for Telegram to call back into.
 
 **My Telegram alerts are slow or missing. What should I check?**
-Press **Send test message** in Settings first — it shows Telegram's own error text, which usually identifies the problem straight away. If the test works but real leads lag, alerts are sent in the background using WP-Cron, so a site with `DISABLE_WP_CRON` set and no system cron will delay them. Failed deliveries appear in the lead's Activity panel.
+Press **Send test message** in Settings first - it shows Telegram's own error text, which usually identifies the problem straight away. If the test works but real leads lag, alerts are sent in the background using WP-Cron, so a site with `DISABLE_WP_CRON` set and no system cron will delay them. Failed deliveries appear in the lead's Activity panel.
 
 **Does the plugin send my data anywhere?**
-Only if you switch Telegram alerts on. In that case the submitted field values for each new lead go to the Telegram Bot API and into the chat you configured — nowhere else, and never to the plugin author. With Telegram disabled, the plugin makes no external requests at all.
+Only if you switch Telegram alerts on. In that case the submitted field values for each new lead go to the Telegram Bot API and into the chat you configured - nowhere else, and never to the plugin author. With Telegram disabled, the plugin makes no external requests at all.
 
 **Can two people work on leads at the same time?**
-Yes. Statuses, notes, and assignments are shared — everyone sees the same up-to-date list.
+Yes. Statuses, notes, and assignments are shared - everyone sees the same up-to-date list.
 
 **Can I have more than one Sales Admin?**
-Yes — assign the role to as many users as you like from **Lead Dashboard → Settings**.
+Yes - assign the role to as many users as you like from **Lead Dashboard → Settings**.
 
 **What happens if I deactivate the plugin?**
 Nothing is lost. Your leads, statuses, and notes are kept in the database and reappear when you reactivate.
 
 **What happens if I *delete* the plugin?**
-Deleting (uninstalling from the Plugins page) removes the plugin's data — statuses, notes, activity history, and captured CF7 entries — permanently. Export a CSV first if you want a backup. Your Forminator entries are Forminator's own data and are not touched.
+Deleting (uninstalling from the Plugins page) removes the plugin's data - statuses, notes, activity history, and captured CF7 entries - permanently. Export a CSV first if you want a backup. Your Forminator entries are Forminator's own data and are not touched.
 
-**The Lead Dashboard menu disappeared — why?**
+**The Lead Dashboard menu disappeared - why?**
 The dashboard needs Forminator or Contact Form 7 to be active. If both are deactivated, the menu hides until one of them is active again.
 
 **Is my SMTP password safe?**
-Yes — it's stored encrypted, not as plain text.
+Yes - it's stored encrypted, not as plain text.
 
 ---
 
@@ -279,11 +279,11 @@ Yes — it's stored encrypted, not as plain text.
 ### 1.3.0
 * Added a **Delete** button to the All Leads list, so test submissions made while setting a form up can be removed instead of sitting in the list and skewing your totals.
 * Deleting is permanent and removes the original form submission, so the lead does not come back on the next page load.
-* Administrators only — Sales Admin users do not see the button.
+* Administrators only - Sales Admin users do not see the button.
 * Tested up to WordPress 7.1.
 
 ### 1.2.0
-* Added optional Telegram alerts — every new lead pushed to your phone, with a link straight to that lead in the dashboard.
+* Added optional Telegram alerts - every new lead pushed to your phone, with a link straight to that lead in the dashboard.
 * Alerts can be limited to specific forms, and a **Send test message** button confirms your setup before you rely on it.
 * Alerts send in the background so form submissions stay fast; delivery failures are recorded in the lead's Activity Log.
 * Added a read-only REST API (`/wp-json/dxleda/v1/`) for reading leads and stats from outside WordPress.
@@ -294,7 +294,7 @@ Yes — it's stored encrypted, not as plain text.
 * Added a Source filter and source badges so you can tell where each lead came from.
 * CSV export now includes the source and form name.
 * Leads are now identified by entry ID *and* source, so entries from different form plugins can no longer overwrite each other's status, feedback, or activity.
-* Forminator is no longer a hard requirement — either supported form plugin will do.
+* Forminator is no longer a hard requirement - either supported form plugin will do.
 
 ### 1.0.1
 * Added optional email verification (OTP) with configurable SMTP.
@@ -322,4 +322,4 @@ Bundles [Chart.js v4.5.1](https://github.com/chartjs/Chart.js/releases/tag/v4.5.
 
 ## License
 
-GPL-2.0-or-later — <https://www.gnu.org/licenses/gpl-2.0.html>
+GPL-2.0-or-later - <https://www.gnu.org/licenses/gpl-2.0.html>

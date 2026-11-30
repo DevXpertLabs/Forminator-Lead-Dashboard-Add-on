@@ -80,7 +80,7 @@ class Test_DXLEDA_Leads extends WP_UnitTestCase {
 
 	/**
 	 * Deleting a lead must take the submission with it, not just the plugin's
-	 * own rows — the leads list is read from the source's entries table.
+	 * own rows - the leads list is read from the source's entries table.
 	 *
 	 * The CF7 path is exercised because those entries live in the plugin's own
 	 * tables, so no form plugin has to be installed for the test to run.

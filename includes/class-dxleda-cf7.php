@@ -2,7 +2,7 @@
 /**
  * Contact Form 7 Capture
  *
- * Contact Form 7 does not persist submissions — it mails them and throws them
+ * Contact Form 7 does not persist submissions - it mails them and throws them
  * away. This class listens for submissions and stores them in the plugin's own
  * tables so they can be managed as leads.
  *

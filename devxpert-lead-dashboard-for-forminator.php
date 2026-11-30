@@ -162,7 +162,7 @@ class DevXpert_Lead_Dashboard {
 		// Clean up WP admin bar for Sales Admins.
 		add_action( 'admin_bar_menu', array( $this, 'restrict_sales_admin_toolbar' ), 999 );
 
-		// Public OTP endpoints (front-end forms — accessible to guests).
+		// Public OTP endpoints (front-end forms - accessible to guests).
 		add_action( 'wp_ajax_nopriv_dxleda_send_otp', array( $this, 'ajax_send_otp' ) );
 		add_action( 'wp_ajax_dxleda_send_otp', array( $this, 'ajax_send_otp' ) );
 		add_action( 'wp_ajax_nopriv_dxleda_verify_otp', array( $this, 'ajax_verify_otp' ) );
@@ -186,19 +186,19 @@ class DevXpert_Lead_Dashboard {
 
 		add_action( 'wp_ajax_dxleda_get_activity', array( $this, 'ajax_get_activity' ) );
 
-		// Role management AJAX — admin only.
+		// Role management AJAX - admin only.
 		add_action( 'wp_ajax_dxleda_get_assignable_users', array( $this, 'ajax_get_assignable_users' ) );
 		add_action( 'wp_ajax_dxleda_assign_sales_admin', array( $this, 'ajax_assign_sales_admin' ) );
 		add_action( 'wp_ajax_dxleda_remove_sales_admin', array( $this, 'ajax_remove_sales_admin' ) );
 
-		// Database tools AJAX — admin only.
+		// Database tools AJAX - admin only.
 		add_action( 'wp_ajax_dxleda_clear_activity_log', array( $this, 'ajax_clear_activity_log' ) );
 		add_action( 'wp_ajax_dxleda_reset_statuses', array( $this, 'ajax_reset_statuses' ) );
 
-		// Permanently delete a single lead — admin only.
+		// Permanently delete a single lead - admin only.
 		add_action( 'wp_ajax_dxleda_delete_lead', array( $this, 'ajax_delete_lead' ) );
 
-		// Telegram connection test — admin only.
+		// Telegram connection test - admin only.
 		add_action( 'wp_ajax_dxleda_test_telegram', array( $this, 'ajax_test_telegram' ) );
 	}
 
@@ -259,7 +259,7 @@ class DevXpert_Lead_Dashboard {
 	 * Add admin menu
 	 */
 	public function add_admin_menu() {
-		// Main menu — visible to administrators and sales admins.
+		// Main menu - visible to administrators and sales admins.
 		add_menu_page(
 			__( 'Lead Dashboard', 'devxpert-lead-dashboard-for-forminator' ),
 			__( 'Lead Dashboard', 'devxpert-lead-dashboard-for-forminator' ),
@@ -290,7 +290,7 @@ class DevXpert_Lead_Dashboard {
 			array( $this, 'render_leads_page' )
 		);
 
-		// Submenu - Settings — administrators only.
+		// Submenu - Settings - administrators only.
 		add_submenu_page(
 			'dxleda-dashboard',
 			__( 'Settings', 'devxpert-lead-dashboard-for-forminator' ),
@@ -323,7 +323,7 @@ class DevXpert_Lead_Dashboard {
 			DXLEDA_VERSION
 		);
 
-		// Chart.js — bundled locally (WP.org does not permit external CDN scripts).
+		// Chart.js - bundled locally (WP.org does not permit external CDN scripts).
 		wp_enqueue_script(
 			'dxleda-chartjs',
 			DXLEDA_PLUGIN_URL . 'assets/js/chart.min.js',
@@ -866,7 +866,7 @@ class DevXpert_Lead_Dashboard {
 	 * AJAX: Permanently delete one lead (administrators only)
 	 *
 	 * This removes the form submission itself, not just the plugin's tracking
-	 * rows — the leads list is read from each source's entries table, so anything
+	 * rows - the leads list is read from each source's entries table, so anything
 	 * less would leave a deleted test lead on screen.
 	 */
 	public function ajax_delete_lead() {
@@ -1129,7 +1129,7 @@ class DevXpert_Lead_Dashboard {
 			return $errors;
 		}
 
-		// Cookie takes priority — reliably present in Forminator's AJAX request.
+		// Cookie takes priority - reliably present in Forminator's AJAX request.
 		// Forminator verifies its own submission nonce before this filter runs;
 		// here we only read our one-time OTP token (itself validated below).
 		$token = '';

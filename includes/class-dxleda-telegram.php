@@ -75,8 +75,8 @@ class DXLEDA_Telegram {
 	 * An empty opt-in list means "every form", which keeps the common case
 	 * zero-configuration.
 	 *
-	 * Forms are identified by a "source|id" composite — the same convention the
-	 * leads screen's form filter uses — because a form ID is only unique within
+	 * Forms are identified by a "source|id" composite - the same convention the
+	 * leads screen's form filter uses - because a form ID is only unique within
 	 * its own source, so Forminator form 5 and CF7 form 5 are different forms.
 	 *
 	 * @param int    $form_id Form ID.
@@ -109,8 +109,8 @@ class DXLEDA_Telegram {
 	 *
 	 * The token goes straight into the request path, so it is constrained to
 	 * the character set Telegram actually issues ("<digits>:<alphanumerics>").
-	 * Stripping anything else keeps a mis-pasted value — a stray space or
-	 * newline — from producing a malformed URL, and percent-encoding is
+	 * Stripping anything else keeps a mis-pasted value - a stray space or
+	 * newline - from producing a malformed URL, and percent-encoding is
 	 * avoided because an encoded colon is not reliably matched in a path.
 	 *
 	 * @return string
@@ -136,7 +136,7 @@ class DXLEDA_Telegram {
 	/**
 	 * Queue an alert for a freshly captured lead.
 	 *
-	 * Only the cheap checks run here — the outbound request is deferred to
+	 * Only the cheap checks run here - the outbound request is deferred to
 	 * cron so the visitor's form submission never blocks on Telegram.
 	 *
 	 * @param int    $entry_id Entry ID.
@@ -191,8 +191,8 @@ class DXLEDA_Telegram {
 		$result  = self::send_message( $message );
 
 		if ( is_wp_error( $result ) ) {
-			// Surface the failure where the team already looks — the lead's
-			// own Activity Log — rather than a silent error_log() nobody reads.
+			// Surface the failure where the team already looks - the lead's
+			// own Activity Log - rather than a silent error_log() nobody reads.
 			DXLEDA_Leads::log_activity(
 				$entry_id,
 				'telegram_failed',
@@ -247,7 +247,7 @@ class DXLEDA_Telegram {
 			. '</a>';
 
 		// Budget the field block so the header and footer always survive; the
-		// alternative — truncating the finished string — could sever a tag.
+		// alternative - truncating the finished string - could sever a tag.
 		$budget = self::MAX_MESSAGE - self::length( $header ) - self::length( $footer ) - 4;
 
 		$field_lines = array();
@@ -267,7 +267,7 @@ class DXLEDA_Telegram {
 		}
 
 		if ( $truncated ) {
-			$field_lines[] = self::escape( __( '(truncated — open the dashboard for the full submission)', 'devxpert-lead-dashboard-for-forminator' ) );
+			$field_lines[] = self::escape( __( '(truncated - open the dashboard for the full submission)', 'devxpert-lead-dashboard-for-forminator' ) );
 		}
 
 		$parts = array( $header, '' );
@@ -362,7 +362,7 @@ class DXLEDA_Telegram {
 	 * Strip the bot token out of a message before it is stored or displayed.
 	 *
 	 * The token sits in the request path, and WordPress puts the full URL into
-	 * the error message in at least one real case — a site running with
+	 * the error message in at least one real case - a site running with
 	 * WP_HTTP_BLOCK_EXTERNAL returns "User has blocked requests through HTTP to
 	 * the URL: %s". Logging that verbatim would write the bot credential into
 	 * the activity log, which Sales Admins can read even though they cannot

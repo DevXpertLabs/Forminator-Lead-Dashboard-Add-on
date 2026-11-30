@@ -1,6 +1,6 @@
 <?php
 /**
- * Settings Template — Administrators only
+ * Settings Template - Administrators only
  *
  * @package DevXpert_Lead_Dashboard
  */
@@ -14,7 +14,7 @@ if ( ! DXLEDA_Roles::is_admin() ) {
 }
 
 // Variables here live in the scope of the render_settings_page() method that
-// include()s this template — not the global scope — so the global-prefix rule
+// include()s this template - not the global scope - so the global-prefix rule
 // does not apply.
 // phpcs:disable WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedVariableFound
 
@@ -95,7 +95,7 @@ $all_forms = array_values(
 );
 
 // Telegram alerts. Unlike OTP, alerts work for every source, so this list is
-// not filtered — and forms are keyed by "source|id" because a form ID is only
+// not filtered - and forms are keyed by "source|id" because a form ID is only
 // unique within its own source.
 $telegram_enabled       = get_option( 'dxleda_telegram_enabled', 0 );
 $telegram_chat_id       = get_option( 'dxleda_telegram_chat_id', '' );
@@ -202,7 +202,7 @@ $sales_admins = DXLEDA_Roles::get_sales_admins();
 					<td>
 						<input type="password" id="dxleda_telegram_bot_token" name="dxleda_telegram_bot_token"
 								value="" class="regular-text" autocomplete="new-password"
-								placeholder="<?php echo $telegram_has_token ? esc_attr__( 'Saved — leave blank to keep', 'devxpert-lead-dashboard-for-forminator' ) : esc_attr__( '123456789:AA...', 'devxpert-lead-dashboard-for-forminator' ); ?>">
+								placeholder="<?php echo $telegram_has_token ? esc_attr__( 'Saved - leave blank to keep', 'devxpert-lead-dashboard-for-forminator' ) : esc_attr__( '123456789:AA...', 'devxpert-lead-dashboard-for-forminator' ); ?>">
 						<p class="description">
 							<?php esc_html_e( 'From @BotFather. Stored encrypted. Leave blank to keep the saved token.', 'devxpert-lead-dashboard-for-forminator' ); ?>
 						</p>
@@ -228,7 +228,7 @@ $sales_admins = DXLEDA_Roles::get_sales_admins();
 						</button>
 						<span id="dxleda-test-telegram-result" style="margin-left:10px;"></span>
 						<p class="description">
-							<?php esc_html_e( 'Save your settings first — the test uses the saved token and chat ID.', 'devxpert-lead-dashboard-for-forminator' ); ?>
+							<?php esc_html_e( 'Save your settings first - the test uses the saved token and chat ID.', 'devxpert-lead-dashboard-for-forminator' ); ?>
 						</p>
 					</td>
 				</tr>
@@ -248,7 +248,7 @@ $sales_admins = DXLEDA_Roles::get_sales_admins();
 									<?php echo esc_html( $telegram_form['name'] ); ?>
 									<span style="color:#999;font-size:12px;">
 										(<?php echo esc_html( DXLEDA_Sources::label( $telegram_form['source'] ) ); ?>
-										— ID: <?php echo esc_html( $telegram_form['id'] ); ?>)
+										- ID: <?php echo esc_html( $telegram_form['id'] ); ?>)
 									</span>
 								</label>
 							<?php endforeach; ?>
@@ -288,7 +288,7 @@ $sales_admins = DXLEDA_Roles::get_sales_admins();
 					</th>
 					<td>
 						<select id="dxleda_default_assignee" name="dxleda_default_assignee">
-							<option value="0"><?php esc_html_e( '— Select —', 'devxpert-lead-dashboard-for-forminator' ); ?></option>
+							<option value="0"><?php esc_html_e( '- Select -', 'devxpert-lead-dashboard-for-forminator' ); ?></option>
 							<?php foreach ( $team_users as $user ) : ?>
 								<option value="<?php echo esc_attr( $user->ID ); ?>" <?php selected( $default_assignee, $user->ID ); ?>>
 									<?php echo esc_html( $user->display_name ); ?>
@@ -334,9 +334,9 @@ $sales_admins = DXLEDA_Roles::get_sales_admins();
 			</div>
 		</div>
 
-		<!-- Spam Prevention — Brevo SMTP OTP -->
+		<!-- Spam Prevention - Brevo SMTP OTP -->
 		<div class="fld-settings-section">
-			<h2><?php esc_html_e( 'Spam Prevention — Email OTP', 'devxpert-lead-dashboard-for-forminator' ); ?></h2>
+			<h2><?php esc_html_e( 'Spam Prevention - Email OTP', 'devxpert-lead-dashboard-for-forminator' ); ?></h2>
 			<p class="description">
 				<?php esc_html_e( 'Require visitors to verify their email via a one-time code sent through Brevo SMTP before a form submission becomes a lead.', 'devxpert-lead-dashboard-for-forminator' ); ?>
 			</p>
@@ -367,8 +367,8 @@ $sales_admins = DXLEDA_Roles::get_sales_admins();
 					</th>
 					<td>
 						<select id="dxleda_smtp_encryption" name="dxleda_smtp_encryption">
-							<option value="tls"  <?php selected( $smtp_encryption, 'tls' ); ?>>TLS (STARTTLS — Port 587)</option>
-							<option value="ssl"  <?php selected( $smtp_encryption, 'ssl' ); ?>>SSL — Port 465</option>
+							<option value="tls"  <?php selected( $smtp_encryption, 'tls' ); ?>>TLS (STARTTLS - Port 587)</option>
+							<option value="ssl"  <?php selected( $smtp_encryption, 'ssl' ); ?>>SSL - Port 465</option>
 							<option value=""     <?php selected( $smtp_encryption, '' ); ?>>None</option>
 						</select>
 					</td>
@@ -456,7 +456,7 @@ $sales_admins = DXLEDA_Roles::get_sales_admins();
 	</form>
 
 	<!-- ============================================================
-		Sales Admin User Management — visible to administrators only
+		Sales Admin User Management - visible to administrators only
 		============================================================ -->
 	<div class="fld-settings-section fld-user-management">
 		<h2><?php esc_html_e( 'Sales Admin Users', 'devxpert-lead-dashboard-for-forminator' ); ?></h2>
@@ -510,7 +510,7 @@ $sales_admins = DXLEDA_Roles::get_sales_admins();
 
 		<div class="fld-add-sales-admin-form">
 			<select id="fld-assign-user-select" style="min-width:280px;">
-				<option value=""><?php esc_html_e( '— Select a user —', 'devxpert-lead-dashboard-for-forminator' ); ?></option>
+				<option value=""><?php esc_html_e( '- Select a user -', 'devxpert-lead-dashboard-for-forminator' ); ?></option>
 			</select>
 			<button id="fld-assign-sales-admin" class="button button-primary">
 				<?php esc_html_e( 'Add as Sales Admin', 'devxpert-lead-dashboard-for-forminator' ); ?>

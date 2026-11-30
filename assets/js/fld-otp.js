@@ -1,5 +1,5 @@
 /**
- * Forminator Lead Dashboard — Front-end OTP verification widget
+ * Forminator Lead Dashboard - Front-end OTP verification widget
  * Injected into Forminator forms that have OTP enabled in plugin settings.
  */
 (function ($) {
@@ -259,7 +259,7 @@
         hidden.value = token;
         form.appendChild(hidden);
 
-        // Cookie — Forminator submits via AJAX and only serializes its own
+        // Cookie - Forminator submits via AJAX and only serializes its own
         // registered fields, so the hidden input above may be skipped.
         // A cookie is sent automatically with every request, including XHR.
         var expires = new Date(Date.now() + 1800000).toUTCString(); // 30 min

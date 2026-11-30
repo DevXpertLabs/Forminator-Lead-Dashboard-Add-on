@@ -3,8 +3,8 @@
  * New-lead automation: email notifications and auto-assignment.
  *
  * Every supported form plugin funnels into the shared "dxleda_lead_captured"
- * action, so that whenever a submission becomes a lead — whichever plugin it
- * came from — the configured team is notified and the lead is optionally
+ * action, so that whenever a submission becomes a lead - whichever plugin it
+ * came from - the configured team is notified and the lead is optionally
  * assigned to a default team member.
  *
  * @package DevXpert_Lead_Dashboard

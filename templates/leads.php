@@ -10,7 +10,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 // Variables here live in the scope of the render_leads_page() method that
-// include()s this template — not the global scope — so the global-prefix rule
+// include()s this template - not the global scope - so the global-prefix rule
 // does not apply.
 // phpcs:disable WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedVariableFound
 $forms    = DXLEDA_Leads::get_forms();

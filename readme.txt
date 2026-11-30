@@ -12,9 +12,9 @@ Turn your Forminator and Contact Form 7 submissions into trackable leads with a 
 
 == Description ==
 
-**Built to solve a real problem.** A travel agency was collecting leads through their Forminator forms every day — and losing track of them. Spreadsheets got messy fast, and a full CRM was too expensive for what they actually needed. So instead of another monthly subscription, this plugin was born: put every lead in one place, right inside WordPress.
+**Built to solve a real problem.** A travel agency was collecting leads through their Forminator forms every day - and losing track of them. Spreadsheets got messy fast, and a full CRM was too expensive for what they actually needed. So instead of another monthly subscription, this plugin was born: put every lead in one place, right inside WordPress.
 
-DevXpert Lead Dashboard gives your team one place to manage every form submission as a lead — from **Forminator**, **Contact Form 7**, or both at once — so nothing gets missed.
+DevXpert Lead Dashboard gives your team one place to manage every form submission as a lead - from **Forminator**, **Contact Form 7**, or both at once - so nothing gets missed.
 
 It adds a **Lead Dashboard** menu to your WordPress admin with charts, an all-leads list, and a detail view for each submission.
 
@@ -33,7 +33,7 @@ It adds a **Lead Dashboard** menu to your WordPress admin with charts, an all-le
 * Filter by source when you run both form plugins side by side.
 * Read your leads from outside WordPress through a read-only REST API.
 
-Requires either [Forminator](https://wordpress.org/plugins/forminator/) or [Contact Form 7](https://wordpress.org/plugins/contact-form-7/) — both are free, and either one on its own is enough.
+Requires either [Forminator](https://wordpress.org/plugins/forminator/) or [Contact Form 7](https://wordpress.org/plugins/contact-form-7/) - both are free, and either one on its own is enough.
 
 == Installation ==
 
@@ -56,7 +56,7 @@ No. Either one is enough. If you have both, leads from both appear together and 
 
 = Will my old Contact Form 7 submissions appear? =
 
-No. Contact Form 7 does not store submissions anywhere — it emails them and discards them. This plugin starts saving CF7 submissions from the moment it is activated, so there is no past history to import.
+No. Contact Form 7 does not store submissions anywhere - it emails them and discards them. This plugin starts saving CF7 submissions from the moment it is activated, so there is no past history to import.
 
 = Where are my leads stored? =
 
@@ -68,7 +68,7 @@ Not yet. OTP is currently available for Forminator forms only.
 
 = How do I set up Telegram alerts? =
 
-Message @BotFather on Telegram and send `/newbot` to create a bot — it replies with a token. Then message @userinfobot to get your own chat ID, or add your new bot to a group and use that group's ID. Paste both into **Lead Dashboard → Settings → Telegram Alerts**, save, and press **Send test message** to confirm. Leave the form checkboxes empty to get alerts from every form.
+Message @BotFather on Telegram and send `/newbot` to create a bot - it replies with a token. Then message @userinfobot to get your own chat ID, or add your new bot to a group and use that group's ID. Paste both into **Lead Dashboard → Settings → Telegram Alerts**, save, and press **Send test message** to confirm. Leave the form checkboxes empty to get alerts from every form.
 
 = Can I reply to a lead from Telegram? =
 
@@ -76,7 +76,7 @@ Not currently. Alerts are one-way: the message shows you the submission and link
 
 = My Telegram alerts are delayed or not arriving. What should I check? =
 
-First press **Send test message** in Settings — it shows Telegram's own error text, such as "chat not found" or "Unauthorized", which usually identifies the problem immediately. If the test works but real leads are slow, alerts are sent in the background via WP-Cron, so a site with `DISABLE_WP_CRON` set and no system cron running will delay them. Failed deliveries are recorded in each lead's Activity Log.
+First press **Send test message** in Settings - it shows Telegram's own error text, such as "chat not found" or "Unauthorized", which usually identifies the problem immediately. If the test works but real leads are slow, alerts are sent in the background via WP-Cron, so a site with `DISABLE_WP_CRON` set and no system cron running will delay them. Failed deliveries are recorded in each lead's Activity Log.
 
 = Is there an API? =
 
@@ -103,7 +103,7 @@ When enabled for a form, visitors get a 6-digit code by email and must enter it 
 
 == External Services ==
 
-**Telegram Bot API — optional, off by default.**
+**Telegram Bot API - optional, off by default.**
 
 This plugin can send new-lead alerts to Telegram. It is disabled until you turn it on and supply your own Telegram bot token and chat ID; if you never enable it, the plugin makes no external requests at all.
 
@@ -126,11 +126,11 @@ Source: https://github.com/chartjs/Chart.js/releases/tag/v4.5.1
 = 1.3.0 =
 * Added a Delete button to the All Leads list, so test submissions made while setting a form up can be removed instead of sitting in the list and skewing your totals.
 * Deleting is permanent and removes the original form submission, so the lead does not come back on the next page load.
-* Administrators only — Sales Admin users do not see the button.
+* Administrators only - Sales Admin users do not see the button.
 * Tested up to WordPress 7.1.
 
 = 1.2.0 =
-* Added optional Telegram alerts — get every new lead pushed to your phone the moment it arrives, with a link straight to that lead in the dashboard.
+* Added optional Telegram alerts - get every new lead pushed to your phone the moment it arrives, with a link straight to that lead in the dashboard.
 * Alerts can be limited to specific forms, and a "Send test message" button confirms your setup before you rely on it.
 * Alerts are sent in the background so form submissions stay fast, and delivery failures are recorded in the lead's Activity Log.
 * Added a read-only REST API (`/wp-json/dxleda/v1/`) for reading leads and stats from outside WordPress.
@@ -141,7 +141,7 @@ Source: https://github.com/chartjs/Chart.js/releases/tag/v4.5.1
 * Added a Source filter and source badges so you can tell where each lead came from.
 * CSV export now includes the source and form name.
 * Leads are now identified by entry ID *and* source, so entries from different form plugins can no longer overwrite each other's status, feedback, or activity.
-* Forminator is no longer a hard requirement — either supported form plugin will do.
+* Forminator is no longer a hard requirement - either supported form plugin will do.
 
 = 1.0.1 =
 * Added optional email verification (OTP) with configurable SMTP.
@@ -154,10 +154,10 @@ Source: https://github.com/chartjs/Chart.js/releases/tag/v4.5.1
 == Upgrade Notice ==
 
 = 1.2.0 =
-Adds optional Telegram alerts for new leads and a read-only REST API. Safe to upgrade — no database changes, and Telegram stays off until you enable it.
+Adds optional Telegram alerts for new leads and a read-only REST API. Safe to upgrade - no database changes, and Telegram stays off until you enable it.
 
 = 1.1.0 =
 Adds Contact Form 7 support. This upgrade changes the database schema; existing leads are migrated automatically and keep their status, feedback, and history.
 
 = 1.0.1 =
-Adds optional email verification. Safe to upgrade — no database changes.
+Adds optional email verification. Safe to upgrade - no database changes.

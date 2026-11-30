@@ -84,8 +84,8 @@ class DXLEDA_Database {
 
 		// Contact Form 7 entry storage.
 		//
-		// CF7 does not persist submissions anywhere — it mails them and discards
-		// them — so the plugin captures them itself. Column names deliberately
+		// CF7 does not persist submissions anywhere - it mails them and discards
+		// them - so the plugin captures them itself. Column names deliberately
 		// mirror Forminator's frmt_form_entry / frmt_form_entry_meta so both
 		// sources can be read through one UNION in DXLEDA_Leads.
 		$table_cf7_entries = $wpdb->prefix . 'dxleda_cf7_entries';
@@ -165,7 +165,7 @@ class DXLEDA_Database {
 	 * commercially. That meaning now lives in "lead_source"; "source" identifies
 	 * the form plugin, and every existing row is a Forminator lead.
 	 *
-	 * Must run before dbDelta — see the call site.
+	 * Must run before dbDelta - see the call site.
 	 *
 	 * @return void
 	 */

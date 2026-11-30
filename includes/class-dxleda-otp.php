@@ -1,6 +1,6 @@
 <?php
 /**
- * OTP Handler — Email verification via Brevo SMTP
+ * OTP Handler - Email verification via Brevo SMTP
  *
  * @package DevXpert_Lead_Dashboard
  */
@@ -193,7 +193,7 @@ class DXLEDA_OTP {
 
 	/**
 	 * Configure PHPMailer to use Brevo SMTP.
-	 * Called via phpmailer_init action — must be public static.
+	 * Called via phpmailer_init action - must be public static.
 	 *
 	 * @param PHPMailer\PHPMailer\PHPMailer $phpmailer The PHPMailer instance.
 	 */

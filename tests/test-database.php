@@ -14,7 +14,7 @@ class Test_DXLEDA_Database extends WP_UnitTestCase {
 	 * Test that create_tables() creates every plugin table.
 	 *
 	 * The WP test suite turns CREATE TABLE into CREATE TEMPORARY TABLE, which
-	 * SHOW TABLES cannot see — so assert each table is queryable instead.
+	 * SHOW TABLES cannot see - so assert each table is queryable instead.
 	 */
 	public function test_create_tables_creates_all_tables() {
 		global $wpdb;

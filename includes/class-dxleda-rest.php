@@ -4,8 +4,8 @@
  *
  * Everything the dashboard shows has until now been reachable only through
  * admin-ajax, which means only from inside wp-admin. These routes expose the
- * same data to anything that can authenticate — a mobile app, a reporting
- * script, an automation platform — without adding a write surface.
+ * same data to anything that can authenticate - a mobile app, a reporting
+ * script, an automation platform - without adding a write surface.
  *
  * Authentication is standard WordPress: an application password for external
  * clients, or the logged-in cookie plus a nonce from the admin screens. Every

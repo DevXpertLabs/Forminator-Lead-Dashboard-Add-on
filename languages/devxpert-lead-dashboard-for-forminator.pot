@@ -406,7 +406,7 @@ msgid "Open in dashboard"
 msgstr ""
 
 #: includes/class-dxleda-telegram.php:261
-msgid "(truncated — open the dashboard for the full submission)"
+msgid "(truncated - open the dashboard for the full submission)"
 msgstr ""
 
 #: includes/class-dxleda-telegram.php:286
@@ -729,7 +729,7 @@ msgid "Bot Token"
 msgstr ""
 
 #: templates/settings.php:205
-msgid "Saved — leave blank to keep"
+msgid "Saved - leave blank to keep"
 msgstr ""
 
 #: templates/settings.php:205
@@ -757,7 +757,7 @@ msgid "Send test message"
 msgstr ""
 
 #: templates/settings.php:231
-msgid "Save your settings first — the test uses the saved token and chat ID."
+msgid "Save your settings first - the test uses the saved token and chat ID."
 msgstr ""
 
 #: templates/settings.php:236
@@ -793,7 +793,7 @@ msgid "Default Assignee"
 msgstr ""
 
 #: templates/settings.php:291
-msgid "— Select —"
+msgid "- Select -"
 msgstr ""
 
 #: templates/settings.php:298
@@ -833,7 +833,7 @@ msgid "Lead closed/archived"
 msgstr ""
 
 #: templates/settings.php:339
-msgid "Spam Prevention — Email OTP"
+msgid "Spam Prevention - Email OTP"
 msgstr ""
 
 #: templates/settings.php:341
@@ -947,7 +947,7 @@ msgid "Assign the Sales Admin role to any existing WordPress user (except admini
 msgstr ""
 
 #: templates/settings.php:513
-msgid "— Select a user —"
+msgid "- Select a user -"
 msgstr ""
 
 #: templates/settings.php:516
