@@ -35,7 +35,7 @@ It adds a **Lead Dashboard** menu to your WordPress admin with charts, an all-le
 
 Requires either [Forminator](https://wordpress.org/plugins/forminator/) or [Contact Form 7](https://wordpress.org/plugins/contact-form-7/) - both are free, and either one on its own is enough.
 
-**User guide:** step-by-step setup, every feature, and troubleshooting: https://devxpertlabs.github.io/Forminator-Lead-Dashboard-Add-on/
+**User guide:** [step-by-step setup, every feature, and troubleshooting](https://devxpertlabs.github.io/Forminator-Lead-Dashboard-Add-on/)
 
 == Installation ==
 
