@@ -409,7 +409,7 @@ class DXLEDA_Leads {
 			$data['form_id']    = self::lookup_form_id( $entry_id, $source );
 			$data['created_at'] = current_time( 'mysql' );
 			// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery -- plugin-owned custom tables (or the form plugin's entry tables) have no WordPress API; lead data changes on every submission, so object caching would serve stale results.
-			$result             = $wpdb->insert( $table, $data );
+			$result = $wpdb->insert( $table, $data );
 		}
 
 		// Log activity.
@@ -822,6 +822,20 @@ class DXLEDA_Leads {
 		}
 
 		return 'Form #' . $form_id;
+	}
+
+	/**
+	 * Whether there are no leads at all yet, across every active source.
+	 *
+	 * Drives the dashboard's getting-started checklist. Uses get_leads() so the
+	 * count matches exactly what the All Leads screen would show.
+	 *
+	 * @return bool
+	 */
+	public static function has_no_leads() {
+		$result = self::get_leads( array( 'per_page' => 1 ) );
+
+		return empty( $result['total'] );
 	}
 
 	/**

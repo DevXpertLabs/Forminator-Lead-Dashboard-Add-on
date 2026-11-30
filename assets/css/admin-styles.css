@@ -1211,3 +1211,83 @@
     .fld-tally { grid-template-columns: 1fr; }
     .fld-chart-wrap { height: 200px; }
 }
+
+/* ── Getting started (dashboard, until the first lead) ─────────── */
+.fld-getting-started {
+    background: var(--fld-card);
+    border: 1px solid var(--fld-line);
+    border-radius: var(--fld-radius);
+    box-shadow: var(--fld-shadow-sm);
+    padding: 24px 28px;
+    margin: 20px 0;
+    max-width: 860px;
+}
+.fld-getting-started h2 {
+    margin: 0 0 6px;
+    font-size: 18px;
+    color: var(--fld-text);
+}
+.fld-gs-intro {
+    margin: 0 0 18px;
+    color: var(--fld-muted);
+}
+.fld-gs-steps {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    counter-reset: fld-gs;
+}
+.fld-gs-step {
+    position: relative;
+    margin: 0;
+    padding: 0 0 18px 44px;
+    counter-increment: fld-gs;
+}
+.fld-gs-step::before {
+    content: counter(fld-gs);
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    background: var(--fld-brand-50);
+    color: var(--fld-brand-700);
+    font-weight: 600;
+    line-height: 28px;
+    text-align: center;
+}
+.fld-gs-step h3 {
+    margin: 3px 0 6px;
+    font-size: 14px;
+}
+.fld-gs-step p {
+    margin: 0 0 6px;
+}
+.fld-gs-source {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    margin: 0 0 6px;
+}
+.fld-gs-note {
+    color: var(--fld-muted);
+    font-size: 12px;
+}
+.fld-gs-extras {
+    margin: 0;
+    padding-left: 18px;
+    list-style: disc;
+}
+.fld-gs-extras li {
+    margin: 0 0 4px;
+}
+.fld-gs-guide {
+    margin: 4px 0 0 44px;
+}
+
+/* Respect the hidden attribute even where a component sets its own display. */
+.fld-dashboard [hidden] {
+    display: none !important;
+}

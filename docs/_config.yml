@@ -1,0 +1,5 @@
+title: DevXpert Lead Dashboard
+description: User guide for DevXpert Lead Dashboard for Forminator & Contact Form 7
+theme: jekyll-theme-primer
+exclude:
+  - developer-guide.md
