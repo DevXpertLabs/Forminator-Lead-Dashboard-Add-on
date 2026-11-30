@@ -5,7 +5,7 @@ nav_order: 1
 
 # DevXpert Lead Dashboard: user guide
 
-This plugin turns every Forminator or Contact Form 7 submission into a lead you can work: give it a status, write notes about the call, pass it to a colleague, export it. Everything stays inside your WordPress admin.
+This plugin turns every Forminator or Contact Form 7 submission into a lead you can work: give it a status, write notes about the call, export it to a spreadsheet. Everything stays inside your WordPress admin.
 
 If you have just installed it, this page gets you to your first lead in about five minutes.
 

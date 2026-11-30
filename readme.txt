@@ -22,7 +22,7 @@ It adds a **Lead Dashboard** menu to your WordPress admin with charts, an all-le
 
 * Get a **Telegram alert on your phone** the moment a lead arrives.
 * See lead stats and charts at a glance.
-* Browse, search, and filter all leads (by form, status, date, or assignee).
+* Browse, search, and filter all leads (by form, status, source, or date).
 * Open any lead to view its form fields, change its status, and add feedback.
 * Track six statuses: New, Positive, Negative, Follow Up, Converted, Closed.
 * Leave rated feedback notes (positive / neutral / negative) on each lead.
@@ -35,6 +35,8 @@ It adds a **Lead Dashboard** menu to your WordPress admin with charts, an all-le
 
 Requires either [Forminator](https://wordpress.org/plugins/forminator/) or [Contact Form 7](https://wordpress.org/plugins/contact-form-7/) - both are free, and either one on its own is enough.
 
+**User guide:** step-by-step setup, every feature, and troubleshooting: https://devxpertlabs.github.io/Forminator-Lead-Dashboard-Add-on/
+
 == Installation ==
 
 1. Install and activate **Forminator**, **Contact Form 7**, or both.
@@ -43,6 +45,8 @@ Requires either [Forminator](https://wordpress.org/plugins/forminator/) or [Cont
 4. Open the new **Lead Dashboard** menu in your admin sidebar.
 
 Tables are created automatically on activation. Submit a test entry on any supported form and it will show up as a new lead.
+
+The [user guide](https://devxpertlabs.github.io/Forminator-Lead-Dashboard-Add-on/) walks through the first five minutes step by step.
 
 == Frequently Asked Questions ==
 

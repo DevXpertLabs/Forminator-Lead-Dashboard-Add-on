@@ -15,7 +15,7 @@
 | **Stable tag** | 1.3.1 |
 | **License** | [GPLv2 or later](https://www.gnu.org/licenses/gpl-2.0.html) |
 
-*This guide is written in plain language for site owners and sales teams - no coding knowledge needed. Developers: see the [Developer Guide](docs/developer-guide.md).*
+*This guide is written in plain language for site owners and sales teams - no coding knowledge needed. The full step-by-step guide is online: **[User guide](https://devxpertlabs.github.io/Forminator-Lead-Dashboard-Add-on/)**. Developers: see the [Developer Guide](docs/developer-guide.md).*
 
 ---
 
@@ -323,6 +323,7 @@ Bundles [Chart.js v4.5.1](https://github.com/chartjs/Chart.js/releases/tag/v4.5.
 
 ## Support & Contributing
 
+* User guide: [https://devxpertlabs.github.io/Forminator-Lead-Dashboard-Add-on/](https://devxpertlabs.github.io/Forminator-Lead-Dashboard-Add-on/)
 * Support forum: [wordpress.org/support/plugin/devxpert-lead-dashboard-for-forminator](https://wordpress.org/support/plugin/devxpert-lead-dashboard-for-forminator/)
 * Bug reports and suggestions: [GitHub issues](https://github.com/DevXpertLabs/Forminator-Lead-Dashboard-Add-on/issues)
 * Developer / contributor documentation: [Developer Guide](docs/developer-guide.md)
