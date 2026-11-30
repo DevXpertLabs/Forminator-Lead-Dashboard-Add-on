@@ -1,7 +1,7 @@
 <?php
 /**
  * Plugin Name: DevXpert Lead Dashboard for Forminator & Contact Form 7
- * Plugin URI: https://github.com/DevXpertLabs/Forminator-Lead-Dashboard-Add-on
+ * Plugin URI: https://devxpertlabs.github.io/Forminator-Lead-Dashboard-Add-on/
  * Description: A Lead Management Dashboard for Forminator and Contact Form 7. Track form submissions as leads, add feedback, categorize them by status, and export to CSV.
  * Version: 1.3.1
  * Author: Anup Kankale
@@ -31,6 +31,7 @@ define( 'DXLEDA_VERSION', '1.3.1' );
 define( 'DXLEDA_PLUGIN_DIR', plugin_dir_path( __FILE__ ) );
 define( 'DXLEDA_PLUGIN_URL', plugin_dir_url( __FILE__ ) );
 define( 'DXLEDA_PLUGIN_BASENAME', plugin_basename( __FILE__ ) );
+define( 'DXLEDA_DOCS_URL', 'https://devxpertlabs.github.io/Forminator-Lead-Dashboard-Add-on/' );
 
 /**
  * Main Plugin Class
@@ -149,6 +150,10 @@ class DevXpert_Lead_Dashboard {
 			// Sales Admin restrictions: lock down the WP admin to our pages only.
 			add_action( 'admin_init', array( $this, 'restrict_sales_admin_access' ) );
 			add_action( 'admin_menu', array( $this, 'restrict_sales_admin_menu' ), 999 );
+
+			// Quick links on the Plugins screen.
+			add_filter( 'plugin_action_links_' . DXLEDA_PLUGIN_BASENAME, array( $this, 'plugin_action_links' ) );
+			add_filter( 'plugin_row_meta', array( $this, 'plugin_row_meta' ), 10, 2 );
 		}
 
 		// Redirect Sales Admin users to Lead Dashboard after login
@@ -265,7 +270,7 @@ class DevXpert_Lead_Dashboard {
 	 */
 	public function add_admin_menu() {
 		// Main menu - visible to administrators and sales admins.
-		add_menu_page(
+		$dashboard_hook = add_menu_page(
 			__( 'Lead Dashboard', 'devxpert-lead-dashboard-for-forminator' ),
 			__( 'Lead Dashboard', 'devxpert-lead-dashboard-for-forminator' ),
 			DXLEDA_Roles::CAP,
@@ -286,7 +291,7 @@ class DevXpert_Lead_Dashboard {
 		);
 
 		// Submenu - All Leads.
-		add_submenu_page(
+		$leads_hook = add_submenu_page(
 			'dxleda-dashboard',
 			__( 'All Leads', 'devxpert-lead-dashboard-for-forminator' ),
 			__( 'All Leads', 'devxpert-lead-dashboard-for-forminator' ),
@@ -296,7 +301,7 @@ class DevXpert_Lead_Dashboard {
 		);
 
 		// Submenu - Settings - administrators only.
-		add_submenu_page(
+		$settings_hook = add_submenu_page(
 			'dxleda-dashboard',
 			__( 'Settings', 'devxpert-lead-dashboard-for-forminator' ),
 			__( 'Settings', 'devxpert-lead-dashboard-for-forminator' ),
@@ -304,6 +309,120 @@ class DevXpert_Lead_Dashboard {
 			'dxleda-settings',
 			array( $this, 'render_settings_page' )
 		);
+
+		// Contextual help (the "Help" tab, top right of each screen).
+		$help_pages = array(
+			'dashboard' => $dashboard_hook,
+			'leads'     => $leads_hook,
+			'settings'  => $settings_hook,
+		);
+		foreach ( $help_pages as $page => $hook ) {
+			if ( $hook ) {
+				add_action(
+					'load-' . $hook,
+					function () use ( $page ) {
+						$this->add_help_tabs( $page );
+					}
+				);
+			}
+		}
+	}
+
+	/**
+	 * Add the Help tabs for one of the plugin's screens.
+	 *
+	 * @param string $page One of 'dashboard', 'leads', 'settings'.
+	 */
+	public function add_help_tabs( $page ) {
+		$screen = get_current_screen();
+		if ( ! $screen ) {
+			return;
+		}
+
+		$tabs = array();
+
+		$tabs['dxleda-help-start'] = array(
+			'title'   => __( 'Getting started', 'devxpert-lead-dashboard-for-forminator' ),
+			'content' => '<p>' . esc_html__( 'Every Forminator or Contact Form 7 submission is added here as a lead automatically. There is nothing to connect: if the form plugin is active, its forms are tracked.', 'devxpert-lead-dashboard-for-forminator' ) . '</p>'
+				. '<p>' . esc_html__( 'To check it works, send a test submission from one of your forms, then reload the dashboard.', 'devxpert-lead-dashboard-for-forminator' ) . '</p>',
+		);
+
+		if ( 'dashboard' === $page || 'leads' === $page ) {
+			$tabs['dxleda-help-statuses'] = array(
+				'title'   => __( 'Statuses and notes', 'devxpert-lead-dashboard-for-forminator' ),
+				'content' => '<p>' . esc_html__( 'Open a lead to change its status. New is where every lead starts; use Follow Up while you are still talking to them, Positive or Negative once you know how it is going, Converted when they become a customer, and Closed when there is nothing more to do.', 'devxpert-lead-dashboard-for-forminator' ) . '</p>'
+					. '<p>' . esc_html__( 'Notes are for your team: what was said on a call, when to ring back. Each note can be rated positive, neutral or negative, and every change is kept in the lead\'s activity log.', 'devxpert-lead-dashboard-for-forminator' ) . '</p>',
+			);
+		}
+
+		if ( 'leads' === $page ) {
+			$tabs['dxleda-help-export'] = array(
+				'title'   => __( 'Filters and export', 'devxpert-lead-dashboard-for-forminator' ),
+				'content' => '<p>' . esc_html__( 'Filter by form, status, source or date, or search the submitted fields. Export to CSV downloads the leads with every form field as a column, ready for a spreadsheet.', 'devxpert-lead-dashboard-for-forminator' ) . '</p>',
+			);
+		}
+
+		if ( 'settings' === $page ) {
+			$tabs['dxleda-help-settings'] = array(
+				'title'   => __( 'Settings explained', 'devxpert-lead-dashboard-for-forminator' ),
+				'content' => '<ul>'
+					. '<li>' . esc_html__( 'Notifications: email someone when a new lead arrives.', 'devxpert-lead-dashboard-for-forminator' ) . '</li>'
+					. '<li>' . esc_html__( 'Telegram Alerts: a message on your phone for each new lead. Needs a bot token and chat ID; press Send test message to check.', 'devxpert-lead-dashboard-for-forminator' ) . '</li>'
+					. '<li>' . esc_html__( 'Lead Assignment: give every new lead to one person automatically.', 'devxpert-lead-dashboard-for-forminator' ) . '</li>'
+					. '<li>' . esc_html__( 'Email OTP: visitors confirm their email with a code before a Forminator form is sent. Needs working SMTP details.', 'devxpert-lead-dashboard-for-forminator' ) . '</li>'
+					. '<li>' . esc_html__( 'Sales Admin Users: people who can see and work leads but nothing else in WordPress.', 'devxpert-lead-dashboard-for-forminator' ) . '</li>'
+					. '</ul>',
+			);
+		}
+
+		foreach ( $tabs as $id => $tab ) {
+			$screen->add_help_tab(
+				array(
+					'id'      => $id,
+					'title'   => $tab['title'],
+					'content' => $tab['content'],
+				)
+			);
+		}
+
+		$screen->set_help_sidebar(
+			'<p><strong>' . esc_html__( 'More help', 'devxpert-lead-dashboard-for-forminator' ) . '</strong></p>'
+			. '<p><a href="' . esc_url( DXLEDA_DOCS_URL ) . '" target="_blank" rel="noopener noreferrer">' . esc_html__( 'User guide', 'devxpert-lead-dashboard-for-forminator' ) . '</a></p>'
+			. '<p><a href="https://wordpress.org/support/plugin/devxpert-lead-dashboard-for-forminator/" target="_blank" rel="noopener noreferrer">' . esc_html__( 'Ask a question', 'devxpert-lead-dashboard-for-forminator' ) . '</a></p>'
+		);
+	}
+
+	/**
+	 * Add Dashboard and Settings links under the plugin name on the Plugins screen.
+	 *
+	 * @param string[] $links Existing action links.
+	 * @return string[]
+	 */
+	public function plugin_action_links( $links ) {
+		$own = array(
+			'<a href="' . esc_url( admin_url( 'admin.php?page=dxleda-dashboard' ) ) . '">' . esc_html__( 'Dashboard', 'devxpert-lead-dashboard-for-forminator' ) . '</a>',
+		);
+
+		if ( current_user_can( 'manage_options' ) ) {
+			$own[] = '<a href="' . esc_url( admin_url( 'admin.php?page=dxleda-settings' ) ) . '">' . esc_html__( 'Settings', 'devxpert-lead-dashboard-for-forminator' ) . '</a>';
+		}
+
+		return array_merge( $own, $links );
+	}
+
+	/**
+	 * Add a User guide link to the plugin's row on the Plugins screen.
+	 *
+	 * @param string[] $meta Existing row meta links.
+	 * @param string   $file Plugin file of the row being rendered.
+	 * @return string[]
+	 */
+	public function plugin_row_meta( $meta, $file ) {
+		if ( DXLEDA_PLUGIN_BASENAME === $file ) {
+			$meta[] = '<a href="' . esc_url( DXLEDA_DOCS_URL ) . '" target="_blank" rel="noopener noreferrer">' . esc_html__( 'User guide', 'devxpert-lead-dashboard-for-forminator' ) . '</a>';
+		}
+
+		return $meta;
 	}
 
 	/**
@@ -363,6 +482,9 @@ class DevXpert_Lead_Dashboard {
 					'loading'             => __( 'Loading...', 'devxpert-lead-dashboard-for-forminator' ),
 					'error'               => __( 'An error occurred. Please try again.', 'devxpert-lead-dashboard-for-forminator' ),
 					'success'             => __( 'Success!', 'devxpert-lead-dashboard-for-forminator' ),
+					'empty_forms_range'   => __( 'No submissions in this date range. Try a longer range at the top right.', 'devxpert-lead-dashboard-for-forminator' ),
+					'empty_recent'        => __( 'No leads in this date range. Leads appear when someone sends one of your Forminator or Contact Form 7 forms.', 'devxpert-lead-dashboard-for-forminator' ),
+					'empty_filtered'      => __( 'No leads match these filters. Try a wider date range, or clear the search and filters.', 'devxpert-lead-dashboard-for-forminator' ),
 				),
 			)
 		);

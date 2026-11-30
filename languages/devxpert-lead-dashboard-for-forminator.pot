@@ -9,7 +9,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-11-30T05:17:33+00:00\n"
+"POT-Creation-Date: 2026-11-30T05:48:32+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: devxpert-lead-dashboard-for-forminator\n"
@@ -21,7 +21,7 @@ msgstr ""
 
 #. Plugin URI of the plugin
 #: devxpert-lead-dashboard-for-forminator.php
-msgid "https://github.com/DevXpertLabs/Forminator-Lead-Dashboard-Add-on"
+msgid "https://devxpertlabs.github.io/Forminator-Lead-Dashboard-Add-on/"
 msgstr ""
 
 #. Description of the plugin
@@ -39,237 +39,320 @@ msgstr ""
 msgid "https://anupkankale.com"
 msgstr ""
 
-#: devxpert-lead-dashboard-for-forminator.php:106
+#: devxpert-lead-dashboard-for-forminator.php:107
 msgid "DevXpert Lead Dashboard requires either Forminator or Contact Form 7 to be installed and activated."
 msgstr ""
 
-#: devxpert-lead-dashboard-for-forminator.php:269
-#: devxpert-lead-dashboard-for-forminator.php:270
-#: templates/dashboard.php:27
+#: devxpert-lead-dashboard-for-forminator.php:274
+#: devxpert-lead-dashboard-for-forminator.php:275
+#: templates/dashboard.php:32
 msgid "Lead Dashboard"
 msgstr ""
 
-#: devxpert-lead-dashboard-for-forminator.php:281
-#: devxpert-lead-dashboard-for-forminator.php:282
+#: devxpert-lead-dashboard-for-forminator.php:286
+#: devxpert-lead-dashboard-for-forminator.php:287
+#: devxpert-lead-dashboard-for-forminator.php:403
 msgid "Dashboard"
 msgstr ""
 
-#: devxpert-lead-dashboard-for-forminator.php:291
-#: devxpert-lead-dashboard-for-forminator.php:292
+#: devxpert-lead-dashboard-for-forminator.php:296
+#: devxpert-lead-dashboard-for-forminator.php:297
 #: templates/leads.php:29
 msgid "All Leads"
 msgstr ""
 
-#: devxpert-lead-dashboard-for-forminator.php:301
-#: devxpert-lead-dashboard-for-forminator.php:302
+#: devxpert-lead-dashboard-for-forminator.php:306
+#: devxpert-lead-dashboard-for-forminator.php:307
+#: devxpert-lead-dashboard-for-forminator.php:407
 msgid "Settings"
 msgstr ""
 
+#: devxpert-lead-dashboard-for-forminator.php:345
+msgid "Getting started"
+msgstr ""
+
+#: devxpert-lead-dashboard-for-forminator.php:346
+msgid "Every Forminator or Contact Form 7 submission is added here as a lead automatically. There is nothing to connect: if the form plugin is active, its forms are tracked."
+msgstr ""
+
+#: devxpert-lead-dashboard-for-forminator.php:347
+msgid "To check it works, send a test submission from one of your forms, then reload the dashboard."
+msgstr ""
+
+#: devxpert-lead-dashboard-for-forminator.php:352
+msgid "Statuses and notes"
+msgstr ""
+
+#: devxpert-lead-dashboard-for-forminator.php:353
+msgid "Open a lead to change its status. New is where every lead starts; use Follow Up while you are still talking to them, Positive or Negative once you know how it is going, Converted when they become a customer, and Closed when there is nothing more to do."
+msgstr ""
+
+#: devxpert-lead-dashboard-for-forminator.php:354
+msgid "Notes are for your team: what was said on a call, when to ring back. Each note can be rated positive, neutral or negative, and every change is kept in the lead's activity log."
+msgstr ""
+
 #: devxpert-lead-dashboard-for-forminator.php:360
-msgid "Are you sure you want to delete this?"
+msgid "Filters and export"
 msgstr ""
 
 #: devxpert-lead-dashboard-for-forminator.php:361
+msgid "Filter by form, status, source or date, or search the submitted fields. Export to CSV downloads the leads with every form field as a column, ready for a spreadsheet."
+msgstr ""
+
+#: devxpert-lead-dashboard-for-forminator.php:367
+msgid "Settings explained"
+msgstr ""
+
+#: devxpert-lead-dashboard-for-forminator.php:369
+msgid "Notifications: email someone when a new lead arrives."
+msgstr ""
+
+#: devxpert-lead-dashboard-for-forminator.php:370
+msgid "Telegram Alerts: a message on your phone for each new lead. Needs a bot token and chat ID; press Send test message to check."
+msgstr ""
+
+#: devxpert-lead-dashboard-for-forminator.php:371
+msgid "Lead Assignment: give every new lead to one person automatically."
+msgstr ""
+
+#: devxpert-lead-dashboard-for-forminator.php:372
+msgid "Email OTP: visitors confirm their email with a code before a Forminator form is sent. Needs working SMTP details."
+msgstr ""
+
+#: devxpert-lead-dashboard-for-forminator.php:373
+msgid "Sales Admin Users: people who can see and work leads but nothing else in WordPress."
+msgstr ""
+
+#: devxpert-lead-dashboard-for-forminator.php:389
+msgid "More help"
+msgstr ""
+
+#: devxpert-lead-dashboard-for-forminator.php:390
+#: devxpert-lead-dashboard-for-forminator.php:422
+msgid "User guide"
+msgstr ""
+
+#: devxpert-lead-dashboard-for-forminator.php:391
+msgid "Ask a question"
+msgstr ""
+
+#: devxpert-lead-dashboard-for-forminator.php:479
+msgid "Are you sure you want to delete this?"
+msgstr ""
+
+#: devxpert-lead-dashboard-for-forminator.php:480
 msgid "Permanently delete this lead? The form submission itself will be removed and this cannot be undone."
 msgstr ""
 
-#: devxpert-lead-dashboard-for-forminator.php:362
-#: devxpert-lead-dashboard-for-forminator.php:898
+#: devxpert-lead-dashboard-for-forminator.php:481
+#: devxpert-lead-dashboard-for-forminator.php:1020
 msgid "Lead deleted."
 msgstr ""
 
-#: devxpert-lead-dashboard-for-forminator.php:363
+#: devxpert-lead-dashboard-for-forminator.php:482
 #: templates/leads.php:160
 msgid "Loading..."
 msgstr ""
 
-#: devxpert-lead-dashboard-for-forminator.php:364
+#: devxpert-lead-dashboard-for-forminator.php:483
 msgid "An error occurred. Please try again."
 msgstr ""
 
-#: devxpert-lead-dashboard-for-forminator.php:365
+#: devxpert-lead-dashboard-for-forminator.php:484
 msgid "Success!"
 msgstr ""
 
-#: devxpert-lead-dashboard-for-forminator.php:383
+#: devxpert-lead-dashboard-for-forminator.php:485
+msgid "No submissions in this date range. Try a longer range at the top right."
+msgstr ""
+
+#: devxpert-lead-dashboard-for-forminator.php:486
+msgid "No leads in this date range. Leads appear when someone sends one of your Forminator or Contact Form 7 forms."
+msgstr ""
+
+#: devxpert-lead-dashboard-for-forminator.php:487
+msgid "No leads match these filters. Try a wider date range, or clear the search and filters."
+msgstr ""
+
+#: devxpert-lead-dashboard-for-forminator.php:505
 msgid "Please select a user."
 msgstr ""
 
-#: devxpert-lead-dashboard-for-forminator.php:384
+#: devxpert-lead-dashboard-for-forminator.php:506
 msgid "Remove Sales Admin role from"
 msgstr ""
 
-#: devxpert-lead-dashboard-for-forminator.php:385
+#: devxpert-lead-dashboard-for-forminator.php:507
 msgid "Permanently delete the entire activity log? This cannot be undone."
 msgstr ""
 
-#: devxpert-lead-dashboard-for-forminator.php:386
+#: devxpert-lead-dashboard-for-forminator.php:508
 msgid "Reset every lead back to \"new\"? Assignments and statuses will be cleared. This cannot be undone."
 msgstr ""
 
-#: devxpert-lead-dashboard-for-forminator.php:387
+#: devxpert-lead-dashboard-for-forminator.php:509
 msgid "Saving…"
 msgstr ""
 
-#: devxpert-lead-dashboard-for-forminator.php:388
+#: devxpert-lead-dashboard-for-forminator.php:510
 #: templates/settings.php:490
 msgid "No Sales Admin users yet."
 msgstr ""
 
-#: devxpert-lead-dashboard-for-forminator.php:389
+#: devxpert-lead-dashboard-for-forminator.php:511
 #: templates/settings.php:501
 msgid "Remove"
 msgstr ""
 
-#: devxpert-lead-dashboard-for-forminator.php:414
+#: devxpert-lead-dashboard-for-forminator.php:536
 #: templates/settings.php:13
 msgid "You do not have permission to access this page."
 msgstr ""
 
 #. translators: %d: number of activity log rows removed
-#: devxpert-lead-dashboard-for-forminator.php:845
+#: devxpert-lead-dashboard-for-forminator.php:967
 #, php-format
 msgid "Activity log cleared (%d entries removed)."
 msgstr ""
 
 #. translators: %d: number of leads reset to "new"
-#: devxpert-lead-dashboard-for-forminator.php:865
+#: devxpert-lead-dashboard-for-forminator.php:987
 #, php-format
 msgid "All statuses reset to \"new\" (%d leads affected)."
 msgstr ""
 
-#: devxpert-lead-dashboard-for-forminator.php:918
+#: devxpert-lead-dashboard-for-forminator.php:1040
 msgid "Enter a bot token and chat ID, save the settings, then test."
 msgstr ""
 
-#: devxpert-lead-dashboard-for-forminator.php:929
+#: devxpert-lead-dashboard-for-forminator.php:1051
 msgid "Test message sent. Check your Telegram chat."
 msgstr ""
 
 #. translators: %s: user display name
-#: devxpert-lead-dashboard-for-forminator.php:995
+#: devxpert-lead-dashboard-for-forminator.php:1117
 #, php-format
 msgid "%s is now a Sales Admin."
 msgstr ""
 
-#: devxpert-lead-dashboard-for-forminator.php:999
+#: devxpert-lead-dashboard-for-forminator.php:1121
 msgid "Could not assign role. Administrators cannot be changed."
 msgstr ""
 
 #. translators: %s: user display name
-#: devxpert-lead-dashboard-for-forminator.php:1024
+#: devxpert-lead-dashboard-for-forminator.php:1146
 #, php-format
 msgid "%s has been removed from Sales Admin."
 msgstr ""
 
-#: devxpert-lead-dashboard-for-forminator.php:1028
+#: devxpert-lead-dashboard-for-forminator.php:1150
 msgid "User is not a Sales Admin."
 msgstr ""
 
-#: devxpert-lead-dashboard-for-forminator.php:1063
+#: devxpert-lead-dashboard-for-forminator.php:1185
 msgid "Send Verification Code"
 msgstr ""
 
-#: devxpert-lead-dashboard-for-forminator.php:1064
+#: devxpert-lead-dashboard-for-forminator.php:1186
 msgid "Verify"
 msgstr ""
 
-#: devxpert-lead-dashboard-for-forminator.php:1065
+#: devxpert-lead-dashboard-for-forminator.php:1187
 msgid "Email Verified ✓"
 msgstr ""
 
-#: devxpert-lead-dashboard-for-forminator.php:1066
+#: devxpert-lead-dashboard-for-forminator.php:1188
 msgid "Code sent to your email. Check your inbox."
 msgstr ""
 
-#: devxpert-lead-dashboard-for-forminator.php:1067
+#: devxpert-lead-dashboard-for-forminator.php:1189
 msgid "Invalid or expired code. Please try again."
 msgstr ""
 
-#: devxpert-lead-dashboard-for-forminator.php:1068
+#: devxpert-lead-dashboard-for-forminator.php:1190
 msgid "Please enter your email address first."
 msgstr ""
 
-#: devxpert-lead-dashboard-for-forminator.php:1069
+#: devxpert-lead-dashboard-for-forminator.php:1191
 msgid "Please verify your email before submitting."
 msgstr ""
 
-#: devxpert-lead-dashboard-for-forminator.php:1070
+#: devxpert-lead-dashboard-for-forminator.php:1192
 msgid "Resend Code"
 msgstr ""
 
-#: devxpert-lead-dashboard-for-forminator.php:1086
-#: devxpert-lead-dashboard-for-forminator.php:1115
+#: devxpert-lead-dashboard-for-forminator.php:1208
+#: devxpert-lead-dashboard-for-forminator.php:1237
 msgid "Invalid request."
 msgstr ""
 
-#: devxpert-lead-dashboard-for-forminator.php:1095
+#: devxpert-lead-dashboard-for-forminator.php:1217
 msgid "We could not send the verification code. Please try again later."
 msgstr ""
 
-#: devxpert-lead-dashboard-for-forminator.php:1123
+#: devxpert-lead-dashboard-for-forminator.php:1245
 msgid "Invalid or expired code."
 msgstr ""
 
-#: devxpert-lead-dashboard-for-forminator.php:1156
+#: devxpert-lead-dashboard-for-forminator.php:1278
 msgid "Please verify your email address before submitting."
 msgstr ""
 
 #: includes/class-dxleda-feedback.php:254
-#: includes/class-dxleda-leads.php:1113
-#: templates/dashboard.php:218
+#: includes/class-dxleda-leads.php:1127
+#: templates/dashboard.php:233
 #: templates/leads.php:212
 #: templates/settings.php:318
 msgid "Positive"
 msgstr ""
 
 #: includes/class-dxleda-feedback.php:259
-#: templates/dashboard.php:223
+#: templates/dashboard.php:238
 #: templates/leads.php:217
 msgid "Neutral"
 msgstr ""
 
 #: includes/class-dxleda-feedback.php:264
-#: includes/class-dxleda-leads.php:1114
-#: templates/dashboard.php:228
+#: includes/class-dxleda-leads.php:1128
+#: templates/dashboard.php:243
 #: templates/leads.php:222
 #: templates/settings.php:322
 msgid "Negative"
 msgstr ""
 
-#: includes/class-dxleda-leads.php:1006
+#: includes/class-dxleda-leads.php:1020
 msgid "Invalid entry ID."
 msgstr ""
 
-#: includes/class-dxleda-leads.php:1045
+#: includes/class-dxleda-leads.php:1059
 msgid "Forminator is not active, so its entries cannot be deleted."
 msgstr ""
 
-#: includes/class-dxleda-leads.php:1055
-#: includes/class-dxleda-leads.php:1093
+#: includes/class-dxleda-leads.php:1069
+#: includes/class-dxleda-leads.php:1107
 msgid "That lead no longer exists."
 msgstr ""
 
-#: includes/class-dxleda-leads.php:1100
+#: includes/class-dxleda-leads.php:1114
 msgid "Could not delete that lead."
 msgstr ""
 
-#: includes/class-dxleda-leads.php:1112
+#: includes/class-dxleda-leads.php:1126
 #: templates/settings.php:314
 msgid "New"
 msgstr ""
 
-#: includes/class-dxleda-leads.php:1115
+#: includes/class-dxleda-leads.php:1129
 #: templates/settings.php:326
 msgid "Follow Up"
 msgstr ""
 
-#: includes/class-dxleda-leads.php:1116
+#: includes/class-dxleda-leads.php:1130
 #: templates/settings.php:330
 msgid "Converted"
 msgstr ""
 
-#: includes/class-dxleda-leads.php:1117
+#: includes/class-dxleda-leads.php:1131
 #: templates/settings.php:334
 msgid "Closed"
 msgstr ""
@@ -455,140 +538,196 @@ msgstr ""
 msgid "&#9989; <b>Test alert</b> from %s. Telegram lead alerts are working."
 msgstr ""
 
-#: templates/dashboard.php:28
+#: templates/dashboard.php:33
 msgid "Track, qualify, and convert every form submission."
 msgstr ""
 
-#: templates/dashboard.php:32
+#: templates/dashboard.php:37
 msgid "Date Range:"
 msgstr ""
 
-#: templates/dashboard.php:34
+#: templates/dashboard.php:39
 msgid "Last 7 Days"
 msgstr ""
 
-#: templates/dashboard.php:35
+#: templates/dashboard.php:40
 msgid "Last 30 Days"
 msgstr ""
 
-#: templates/dashboard.php:36
+#: templates/dashboard.php:41
 msgid "Last 90 Days"
 msgstr ""
 
-#: templates/dashboard.php:37
+#: templates/dashboard.php:42
 msgid "Last Year"
 msgstr ""
 
-#: templates/dashboard.php:40
+#: templates/dashboard.php:45
 msgid "Refresh"
 msgstr ""
 
-#: templates/dashboard.php:47
+#: templates/dashboard.php:60
 msgid "Lead totals"
 msgstr ""
 
-#: templates/dashboard.php:50
-#: templates/dashboard.php:143
+#: templates/dashboard.php:63
+#: templates/dashboard.php:156
 msgid "Total Leads"
 msgstr ""
 
-#: templates/dashboard.php:64
+#: templates/dashboard.php:77
 msgid "New Leads"
 msgstr ""
 
-#: templates/dashboard.php:78
+#: templates/dashboard.php:91
 msgid "Positive Leads"
 msgstr ""
 
-#: templates/dashboard.php:92
+#: templates/dashboard.php:105
 msgid "Negative Leads"
 msgstr ""
 
-#: templates/dashboard.php:106
+#: templates/dashboard.php:119
 msgid "Conversion Rate"
 msgstr ""
 
-#: templates/dashboard.php:122
+#: templates/dashboard.php:135
 msgid "Leads Over Time"
 msgstr ""
 
-#: templates/dashboard.php:129
+#: templates/dashboard.php:142
 msgid "Leads by Status"
 msgstr ""
 
-#: templates/dashboard.php:138
+#: templates/dashboard.php:151
 msgid "Top Forms by Leads"
 msgstr ""
 
-#: templates/dashboard.php:142
+#: templates/dashboard.php:155
 msgid "Form Name"
 msgstr ""
 
-#: templates/dashboard.php:144
-#: templates/dashboard.php:169
+#: templates/dashboard.php:157
+#: templates/dashboard.php:182
 #: templates/leads.php:143
 msgid "Actions"
 msgstr ""
 
-#: templates/dashboard.php:156
+#: templates/dashboard.php:169
 msgid "Recent Leads"
 msgstr ""
 
-#: templates/dashboard.php:158
+#: templates/dashboard.php:171
 msgid "View All"
 msgstr ""
 
-#: templates/dashboard.php:164
+#: templates/dashboard.php:177
 #: templates/leads.php:137
 msgid "ID"
 msgstr ""
 
-#: templates/dashboard.php:165
+#: templates/dashboard.php:178
 #: templates/leads.php:138
 msgid "Date"
 msgstr ""
 
-#: templates/dashboard.php:166
+#: templates/dashboard.php:179
 #: templates/leads.php:139
 msgid "Form"
 msgstr ""
 
-#: templates/dashboard.php:167
+#: templates/dashboard.php:180
 #: templates/leads.php:141
 msgid "Status"
 msgstr ""
 
-#: templates/dashboard.php:168
+#: templates/dashboard.php:181
 #: templates/leads.php:142
 msgid "Feedback"
 msgstr ""
 
-#: templates/dashboard.php:183
+#: templates/dashboard.php:198
 #: templates/leads.php:168
 msgid "Lead Details"
 msgstr ""
 
-#: templates/dashboard.php:193
-#: templates/dashboard.php:200
+#: templates/dashboard.php:208
+#: templates/dashboard.php:215
 msgid "Update Status"
 msgstr ""
 
-#: templates/dashboard.php:206
+#: templates/dashboard.php:221
 #: templates/leads.php:200
 msgid "Sales Team Feedback"
 msgstr ""
 
-#: templates/dashboard.php:213
+#: templates/dashboard.php:228
 #: templates/leads.php:227
 msgid "Add Feedback"
 msgstr ""
 
-#: templates/dashboard.php:231
+#: templates/dashboard.php:246
 msgid "Enter your feedback..."
 msgstr ""
 
-#: templates/dashboard.php:233
+#: templates/dashboard.php:248
 msgid "Submit Feedback"
+msgstr ""
+
+#: templates/getting-started.php:35
+msgid "No leads yet. Here is how to get your first one."
+msgstr ""
+
+#: templates/getting-started.php:37
+msgid "Every submission from the forms below becomes a lead on this page. You don't need to set anything up for that part."
+msgstr ""
+
+#: templates/getting-started.php:42
+msgid "Check which forms are tracked"
+msgstr ""
+
+#: templates/getting-started.php:49
+msgid "No forms yet."
+msgstr ""
+
+#: templates/getting-started.php:51
+msgid "Create a form"
+msgstr ""
+
+#: templates/getting-started.php:57
+msgid "Contact Form 7 does not keep submissions, so only ones sent after this plugin was activated will show up."
+msgstr ""
+
+#: templates/getting-started.php:62
+msgid "Send yourself a test submission"
+msgstr ""
+
+#: templates/getting-started.php:64
+msgid "Open a page with one of your forms, fill it in and send it. Then reload this page: the submission appears here as a New lead, and you can open it to change its status or add a note."
+msgstr ""
+
+#: templates/getting-started.php:68
+msgid "When you are done testing, delete the test lead from All Leads so it does not count in your totals."
+msgstr ""
+
+#: templates/getting-started.php:75
+msgid "Optional extras"
+msgstr ""
+
+#: templates/getting-started.php:78
+msgid "Get a Telegram message for each new lead"
+msgstr ""
+
+#: templates/getting-started.php:81
+msgid "Let a sales person see leads without the rest of WordPress"
+msgstr ""
+
+#: templates/getting-started.php:84
+msgid "Ask for an email code before a Forminator form is sent, to cut spam"
+msgstr ""
+
+#: templates/getting-started.php:92
+msgid "Read the user guide"
 msgstr ""
 
 #: templates/leads.php:30

@@ -262,7 +262,7 @@
         tbody.empty();
 
         if (!forms || forms.length === 0) {
-            tbody.html('<tr><td colspan="3" class="fld-empty-state">No submissions in this date range yet</td></tr>');
+            tbody.append($('<tr>').append($('<td colspan="3" class="fld-empty-state">').text(dxleda_ajax.strings.empty_forms_range)));
             return;
         }
 
@@ -313,7 +313,7 @@
         tbody.empty();
 
         if (!leads || leads.length === 0) {
-            tbody.html('<tr><td colspan="6" class="fld-empty-state">No leads yet - new form submissions will appear here</td></tr>');
+            tbody.append($('<tr>').append($('<td colspan="6" class="fld-empty-state">').text(dxleda_ajax.strings.empty_recent)));
             return;
         }
 
@@ -495,10 +495,11 @@
                 <tr>
                     <td colspan="8" class="fld-empty-state">
                         <span class="dashicons dashicons-id"></span>
-                        <p>No leads match these filters - try widening the date range or clearing the search</p>
+                        <p class="fld-empty-filtered"></p>
                     </td>
                 </tr>
             `);
+            tbody.find('.fld-empty-filtered').text(dxleda_ajax.strings.empty_filtered);
             return;
         }
 

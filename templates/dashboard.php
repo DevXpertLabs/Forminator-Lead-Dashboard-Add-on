@@ -15,6 +15,11 @@ if ( ! defined( 'ABSPATH' ) ) {
 // phpcs:disable WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedVariableFound
 $forms    = DXLEDA_Leads::get_forms();
 $statuses = DXLEDA_Leads::get_statuses();
+
+// Until the first lead arrives, show how to get one instead of empty charts.
+// The stats below stay in the page (hidden) so the dashboard script still
+// finds its canvases.
+$no_leads_yet = DXLEDA_Leads::has_no_leads();
 ?>
 
 <div class="wrap fld-dashboard">
@@ -28,7 +33,7 @@ $statuses = DXLEDA_Leads::get_statuses();
 				<p class="fld-hero-sub"><?php esc_html_e( 'Track, qualify, and convert every form submission.', 'devxpert-lead-dashboard-for-forminator' ); ?></p>
 			</div>
 		</div>
-		<div class="fld-hero-controls">
+		<div class="fld-hero-controls"<?php echo $no_leads_yet ? ' hidden' : ''; ?>>
 			<label for="fld-date-range" class="screen-reader-text"><?php esc_html_e( 'Date Range:', 'devxpert-lead-dashboard-for-forminator' ); ?></label>
 			<select id="fld-date-range">
 				<option value="7"><?php esc_html_e( 'Last 7 Days', 'devxpert-lead-dashboard-for-forminator' ); ?></option>
@@ -41,6 +46,14 @@ $statuses = DXLEDA_Leads::get_statuses();
 			</button>
 		</div>
 	</div>
+
+	<?php
+	if ( $no_leads_yet ) {
+		include DXLEDA_PLUGIN_DIR . 'templates/getting-started.php';
+	}
+	?>
+
+	<div class="fld-dash-body"<?php echo $no_leads_yet ? ' hidden' : ''; ?>>
 
 	<!-- Stat cards: each shows the count and, underneath, a meter with that
 		status's share of total leads in the range. -->
@@ -174,6 +187,8 @@ $statuses = DXLEDA_Leads::get_statuses();
 			</tbody>
 		</table>
 	</div>
+
+	</div><!-- .fld-dash-body -->
 </div>
 
 <!-- Lead Detail Modal -->

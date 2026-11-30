@@ -176,7 +176,7 @@ $sales_admins = DXLEDA_Roles::get_sales_admins();
 
 		<!-- Telegram Alerts -->
 		<div class="fld-settings-section">
-			<h2><?php esc_html_e( 'Telegram Alerts', 'devxpert-lead-dashboard-for-forminator' ); ?></h2>
+			<h2 id="dxleda-telegram"><?php esc_html_e( 'Telegram Alerts', 'devxpert-lead-dashboard-for-forminator' ); ?></h2>
 
 			<p class="description" style="margin-bottom:12px;">
 				<?php esc_html_e( 'Push every new lead straight to a Telegram chat so your team sees it without opening WordPress. Alerts are one-way: tap the link in the message to work the lead in the dashboard.', 'devxpert-lead-dashboard-for-forminator' ); ?>
@@ -339,7 +339,7 @@ $sales_admins = DXLEDA_Roles::get_sales_admins();
 
 		<!-- Spam Prevention - Brevo SMTP OTP -->
 		<div class="fld-settings-section">
-			<h2><?php esc_html_e( 'Spam Prevention - Email OTP', 'devxpert-lead-dashboard-for-forminator' ); ?></h2>
+			<h2 id="dxleda-otp"><?php esc_html_e( 'Spam Prevention - Email OTP', 'devxpert-lead-dashboard-for-forminator' ); ?></h2>
 			<p class="description">
 				<?php esc_html_e( 'Require visitors to verify their email via a one-time code sent through Brevo SMTP before a form submission becomes a lead.', 'devxpert-lead-dashboard-for-forminator' ); ?>
 			</p>
@@ -462,7 +462,7 @@ $sales_admins = DXLEDA_Roles::get_sales_admins();
 		Sales Admin User Management - visible to administrators only
 		============================================================ -->
 	<div class="fld-settings-section fld-user-management">
-		<h2><?php esc_html_e( 'Sales Admin Users', 'devxpert-lead-dashboard-for-forminator' ); ?></h2>
+		<h2 id="dxleda-sales-admins"><?php esc_html_e( 'Sales Admin Users', 'devxpert-lead-dashboard-for-forminator' ); ?></h2>
 		<p class="description">
 			<?php
 			printf(
