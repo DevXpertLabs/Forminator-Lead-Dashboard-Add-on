@@ -1,5 +1,5 @@
 /**
- * DevXpert Lead Dashboard — Admin Styles
+ * DevXpert Lead Dashboard - Admin Styles
  *
  * Visual language: premium plugin. A deep violet brand header with a gold
  * mark, elevated white cards with soft layered shadows, pill status marks,
@@ -759,7 +759,7 @@
 
 .fld-status-option:hover { border-color: var(--fld-brand-500); }
 
-/* Selected state via :has() — supported in all modern browsers */
+/* Selected state via :has() - supported in all modern browsers */
 .fld-status-option:has(input:checked) { font-weight: 600; box-shadow: var(--fld-shadow-sm); }
 .fld-status-option.fld-status-new:has(input:checked)       { background: var(--fld-new-tint);       border-color: var(--fld-new-dot);       color: var(--fld-new-ink); }
 .fld-status-option.fld-status-positive:has(input:checked)  { background: var(--fld-positive-tint);  border-color: var(--fld-positive-dot);  color: var(--fld-positive-ink); }
@@ -768,7 +768,7 @@
 .fld-status-option.fld-status-converted:has(input:checked) { background: var(--fld-converted-tint); border-color: var(--fld-converted-dot); color: var(--fld-converted-ink); }
 .fld-status-option.fld-status-closed:has(input:checked)    { background: var(--fld-closed-tint);    border-color: var(--fld-closed-dot);    color: var(--fld-closed-ink); }
 
-/* Dashboard modal — status section */
+/* Dashboard modal - status section */
 .fld-lead-status-section {
     margin-bottom: 20px;
     padding-bottom: 20px;

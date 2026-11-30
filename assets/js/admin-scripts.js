@@ -96,7 +96,7 @@
             $('#fld-share-' + key).text(label !== undefined ? label : pct + '%');
         };
 
-        setMeter('total', total > 0 ? 100 : 0, total > 0 ? '100%' : '—');
+        setMeter('total', total > 0 ? 100 : 0, total > 0 ? '100%' : '-');
         setMeter('new', share(parseInt(data.new_leads) || 0));
         setMeter('positive', share(parseInt(data.positive_leads) || 0));
         setMeter('negative', share(parseInt(data.negative_leads) || 0));
@@ -109,7 +109,7 @@
      * Update Charts
      */
     function updateCharts(data) {
-        // Brand palette — keep in sync with the status dots in admin-styles.css
+        // Brand palette - keep in sync with the status dots in admin-styles.css
         const ink = '#211c33';
         const muted = '#665f7a';
         const hairline = '#efedf5';
@@ -313,7 +313,7 @@
         tbody.empty();
 
         if (!leads || leads.length === 0) {
-            tbody.html('<tr><td colspan="6" class="fld-empty-state">No leads yet — new form submissions will appear here</td></tr>');
+            tbody.html('<tr><td colspan="6" class="fld-empty-state">No leads yet - new form submissions will appear here</td></tr>');
             return;
         }
 
@@ -330,7 +330,7 @@
                         <span class="fld-source-badge fld-source-${escapeHtml(lead.source)}">${escapeHtml(lead.source_label || lead.source)}</span>
                     </td>
                     <td><span class="fld-status-badge fld-status-${lead.status}">${formatStatus(lead.status)}</span></td>
-                    <td>${lead.feedback_count > 0 ? lead.feedback_count + (lead.feedback_count == 1 ? ' note' : ' notes') : '—'}</td>
+                    <td>${lead.feedback_count > 0 ? lead.feedback_count + (lead.feedback_count == 1 ? ' note' : ' notes') : '-'}</td>
                     <td>
                         <button class="fld-action-btn view fld-view-lead" data-id="${lead.entry_id}" data-source="${escapeHtml(lead.source)}">View</button>
                     </td>
@@ -394,7 +394,7 @@
             applyBulkAction();
         });
 
-        // Delete a lead (administrators only — the button is not rendered
+        // Delete a lead (administrators only - the button is not rendered
         // otherwise, and the server checks the capability again).
         $(document).on('click', '.fld-delete-lead', function() {
             if (!confirm(dxleda_ajax.strings.confirm_delete_lead)) {
@@ -495,7 +495,7 @@
                 <tr>
                     <td colspan="8" class="fld-empty-state">
                         <span class="dashicons dashicons-id"></span>
-                        <p>No leads match these filters — try widening the date range or clearing the search</p>
+                        <p>No leads match these filters - try widening the date range or clearing the search</p>
                     </td>
                 </tr>
             `);
@@ -876,7 +876,7 @@
         container.empty();
 
         if (!feedbackList || feedbackList.length === 0) {
-            container.html('<p class="fld-empty-state">No notes on this lead yet — add the first one below</p>');
+            container.html('<p class="fld-empty-state">No notes on this lead yet - add the first one below</p>');
             return;
         }
 

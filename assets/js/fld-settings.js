@@ -1,5 +1,5 @@
 /**
- * DevXpert Lead Dashboard for Forminator — Settings page (Sales Admin user
+ * DevXpert Lead Dashboard for Forminator - Settings page (Sales Admin user
  * management + Database Tools). Enqueued only on the plugin Settings screen.
  * Depends on the localized objects `dxleda_ajax` and `dxleda_settings_l10n`.
  */
@@ -31,7 +31,7 @@
             removeSalesAdmin(userId);
         });
 
-        // Database Tools — Clear Activity Log
+        // Database Tools - Clear Activity Log
         $('#fld-clear-activity').on('click', function () {
             if (!confirm(l10n.clear_confirm)) {
                 return;
@@ -39,7 +39,7 @@
             runDbTool($(this), 'dxleda_clear_activity_log');
         });
 
-        // Database Tools — Reset All Statuses
+        // Database Tools - Reset All Statuses
         $('#fld-reset-statuses').on('click', function () {
             if (!confirm(l10n.reset_confirm)) {
                 return;
@@ -47,7 +47,7 @@
             runDbTool($(this), 'dxleda_reset_statuses');
         });
 
-        // Telegram — send a test message using the saved credentials.
+        // Telegram - send a test message using the saved credentials.
         $('#dxleda-test-telegram').on('click', function () {
             testTelegram($(this));
         });

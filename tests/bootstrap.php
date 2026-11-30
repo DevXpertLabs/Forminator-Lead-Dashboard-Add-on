@@ -19,7 +19,7 @@ if ( ! $dxleda_tests_dir ) {
 
 if ( ! file_exists( "{$dxleda_tests_dir}/includes/functions.php" ) ) {
 	// phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- CLI-only bootstrap; WordPress is not loaded yet.
-	echo "Could not find {$dxleda_tests_dir}/includes/functions.php — run bin/install-wp-tests.sh first." . PHP_EOL;
+	echo "Could not find {$dxleda_tests_dir}/includes/functions.php - run bin/install-wp-tests.sh first." . PHP_EOL;
 	exit( 1 );
 }
 
@@ -30,7 +30,7 @@ require_once "{$dxleda_tests_dir}/includes/functions.php";
  * Load the plugin under test.
  *
  * The plugin skips loading its class files when no supported form plugin is
- * active, so for unit testing we require them directly — neither Forminator nor
+ * active, so for unit testing we require them directly - neither Forminator nor
  * Contact Form 7 is needed to exercise the plugin's own data layer.
  */
 function dxleda_manually_load_plugin() {

@@ -84,8 +84,8 @@ class DXLEDA_Database {
 
 		// Contact Form 7 entry storage.
 		//
-		// CF7 does not persist submissions anywhere — it mails them and discards
-		// them — so the plugin captures them itself. Column names deliberately
+		// CF7 does not persist submissions anywhere - it mails them and discards
+		// them - so the plugin captures them itself. Column names deliberately
 		// mirror Forminator's frmt_form_entry / frmt_form_entry_meta so both
 		// sources can be read through one UNION in DXLEDA_Leads.
 		$table_cf7_entries = $wpdb->prefix . 'dxleda_cf7_entries';
@@ -165,7 +165,7 @@ class DXLEDA_Database {
 	 * commercially. That meaning now lives in "lead_source"; "source" identifies
 	 * the form plugin, and every existing row is a Forminator lead.
 	 *
-	 * Must run before dbDelta — see the call site.
+	 * Must run before dbDelta - see the call site.
 	 *
 	 * @return void
 	 */
@@ -188,6 +188,7 @@ class DXLEDA_Database {
         // phpcs:disable WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.NotPrepared -- schema migration on a plugin-owned table; name from trusted prefix.
 
 		$wpdb->query(
+			// phpcs:ignore WordPress.DB.DirectDatabaseQuery.SchemaChange -- creates, migrates or drops this plugin's own tables.
 			'ALTER TABLE `' . esc_sql( $table ) . "` ADD COLUMN `lead_source` varchar(100) DEFAULT '' AFTER `priority`"
 		);
 
@@ -219,11 +220,13 @@ class DXLEDA_Database {
 		$names   = wp_list_pluck( $indexes, 'Key_name' );
 
 		if ( in_array( 'entry_id', $names, true ) ) {
+			// phpcs:ignore WordPress.DB.DirectDatabaseQuery.SchemaChange -- creates, migrates or drops this plugin's own tables.
 			$wpdb->query( 'ALTER TABLE `' . esc_sql( $table ) . '` DROP INDEX `entry_id`' );
 		}
 
 		if ( ! in_array( 'entry_source', $names, true ) ) {
 			$wpdb->query(
+				// phpcs:ignore WordPress.DB.DirectDatabaseQuery.SchemaChange -- creates, migrates or drops this plugin's own tables.
 				'ALTER TABLE `' . esc_sql( $table ) . '` ADD UNIQUE KEY `entry_source` (`entry_id`, `source`)'
 			);
 		}
@@ -273,7 +276,7 @@ class DXLEDA_Database {
 		);
 
 		foreach ( $tables as $table ) {
-            // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared -- table name is constructed from trusted $wpdb->prefix and a hardcoded suffix.
+            // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared, WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.DirectDatabaseQuery.SchemaChange -- table name is constructed from trusted $wpdb->prefix and a hardcoded suffix.
 			$wpdb->query( 'DROP TABLE IF EXISTS `' . esc_sql( $table ) . '`' );
 		}
 
