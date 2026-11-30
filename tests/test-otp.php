@@ -80,6 +80,57 @@ class Test_DXLEDA_OTP extends WP_UnitTestCase {
 	}
 
 	/**
+	 * After GUESS_MAX wrong codes the OTP is burned, so even the right code fails.
+	 */
+	public function test_verify_otp_burns_code_after_too_many_wrong_guesses() {
+		$email   = 'brute@example.com';
+		$form_id = 12;
+		set_transient( 'dxleda_otp_' . md5( strtolower( $email ) . '|' . $form_id ), '424242', 600 );
+
+		for ( $i = 0; $i < DXLEDA_OTP::GUESS_MAX; $i++ ) {
+			$this->assertFalse( DXLEDA_OTP::verify_otp( $email, '000000', $form_id ) );
+		}
+
+		$this->assertFalse( DXLEDA_OTP::verify_otp( $email, '424242', $form_id ) );
+	}
+
+	/**
+	 * A few wrong guesses below the cap still allow the right code.
+	 */
+	public function test_verify_otp_allows_right_code_below_guess_cap() {
+		$email   = 'typo@example.com';
+		$form_id = 12;
+		set_transient( 'dxleda_otp_' . md5( strtolower( $email ) . '|' . $form_id ), '135790', 600 );
+
+		$this->assertFalse( DXLEDA_OTP::verify_otp( $email, '000000', $form_id ) );
+		$this->assertNotEmpty( DXLEDA_OTP::verify_otp( $email, '135790', $form_id ) );
+	}
+
+	/**
+	 * Client-supplied forwarding headers are ignored unless a site opts in.
+	 */
+	public function test_client_ip_ignores_forwarded_headers_by_default() {
+		$method = new ReflectionMethod( 'DXLEDA_OTP', 'get_client_ip' );
+		if ( PHP_VERSION_ID < 80100 ) {
+			$method->setAccessible( true ); // Needed on PHP 7.4/8.0; deprecated no-op from 8.5.
+		}
+
+		$_SERVER['REMOTE_ADDR']          = '203.0.113.7';
+		$_SERVER['HTTP_X_FORWARDED_FOR'] = '198.51.100.99';
+
+		$this->assertSame( '203.0.113.7', $method->invoke( null ) );
+
+		$filter = function () {
+			return array( 'HTTP_X_FORWARDED_FOR', 'REMOTE_ADDR' );
+		};
+		add_filter( 'dxleda_client_ip_headers', $filter );
+		$this->assertSame( '198.51.100.99', $method->invoke( null ) );
+		remove_filter( 'dxleda_client_ip_headers', $filter );
+
+		unset( $_SERVER['HTTP_X_FORWARDED_FOR'] );
+	}
+
+	/**
 	 * Test that form not enabled by default.
 	 */
 	public function test_form_not_enabled_by_default() {

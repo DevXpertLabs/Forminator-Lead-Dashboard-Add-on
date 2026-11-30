@@ -18,6 +18,7 @@ class DXLEDA_OTP {
 	const OTP_TTL   = 600;   // 10 minutes
 	const TOKEN_TTL = 1800;  // 30 minutes
 	const RATE_MAX  = 5;     // max OTP sends per IP per hour.
+	const GUESS_MAX = 5;     // wrong codes allowed before the OTP is burned.
 
 	/**
 	 * Set default SMTP credentials on first activation / first load.
@@ -69,6 +70,7 @@ class DXLEDA_OTP {
 		$code    = str_pad( (string) random_int( 0, 999999 ), 6, '0', STR_PAD_LEFT );
 		$otp_key = self::otp_key( $email, $form_id );
 		set_transient( $otp_key, $code, self::OTP_TTL );
+		delete_transient( $otp_key . '_tries' );
 
 		// Build and send email.
 		$site_name = get_option( 'dxleda_brevo_sender_name', get_bloginfo( 'name' ) );
@@ -93,12 +95,28 @@ class DXLEDA_OTP {
 		$otp_key = self::otp_key( $email, $form_id );
 		$stored  = get_transient( $otp_key );
 
-		if ( false === $stored || trim( $code ) !== $stored ) {
+		if ( false === $stored ) {
+			return false;
+		}
+
+		if ( ! hash_equals( (string) $stored, trim( (string) $code ) ) ) {
+			// Cap wrong guesses: without this, a 6-digit code can be brute-forced
+			// through the public verify endpoint within its 10-minute lifetime.
+			$tries = (int) get_transient( $otp_key . '_tries' ) + 1;
+
+			if ( $tries >= self::GUESS_MAX ) {
+				delete_transient( $otp_key );
+				delete_transient( $otp_key . '_tries' );
+			} else {
+				set_transient( $otp_key . '_tries', $tries, self::OTP_TTL );
+			}
+
 			return false;
 		}
 
 		// Invalidate OTP immediately after use.
 		delete_transient( $otp_key );
+		delete_transient( $otp_key . '_tries' );
 
 		// Issue a one-time verification token, bound to this email + form.
 		$token     = wp_generate_password( 32, false );
@@ -319,7 +337,17 @@ class DXLEDA_OTP {
 	 * Get the real client IP, respecting common proxy headers.
 	 */
 	private static function get_client_ip() {
-		$headers = array( 'HTTP_CF_CONNECTING_IP', 'HTTP_X_FORWARDED_FOR', 'HTTP_X_REAL_IP', 'REMOTE_ADDR' );
+		/**
+		 * Filters which $_SERVER keys are trusted for the client IP, in order.
+		 *
+		 * Defaults to REMOTE_ADDR only: forwarding headers are set by the client
+		 * and would let anyone dodge the per-IP rate limit by rotating them.
+		 * Sites behind Cloudflare or a reverse proxy can prepend the header
+		 * their proxy sets, e.g. array( 'HTTP_CF_CONNECTING_IP', 'REMOTE_ADDR' ).
+		 *
+		 * @param string[] $headers $_SERVER keys to check.
+		 */
+		$headers = (array) apply_filters( 'dxleda_client_ip_headers', array( 'REMOTE_ADDR' ) );
 		foreach ( $headers as $header ) {
 			if ( ! empty( $_SERVER[ $header ] ) ) {
 				$ip = trim( explode( ',', sanitize_text_field( wp_unslash( $_SERVER[ $header ] ) ) )[0] );

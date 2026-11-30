@@ -25,11 +25,12 @@ if ( isset( $_POST['dxleda_save_settings'] ) && wp_verify_nonce( $dxleda_setting
 	update_option( 'dxleda_notification_email', sanitize_email( wp_unslash( $_POST['dxleda_notification_email'] ?? '' ) ) );
 	update_option( 'dxleda_auto_assign', isset( $_POST['dxleda_auto_assign'] ) ? 1 : 0 );
 	update_option( 'dxleda_default_assignee', isset( $_POST['dxleda_default_assignee'] ) ? intval( $_POST['dxleda_default_assignee'] ) : 0 );
-	update_option( 'dxleda_leads_per_page', isset( $_POST['dxleda_leads_per_page'] ) ? intval( $_POST['dxleda_leads_per_page'] ) : 20 );
+	update_option( 'dxleda_leads_per_page', isset( $_POST['dxleda_leads_per_page'] ) ? min( 100, max( 10, intval( $_POST['dxleda_leads_per_page'] ) ) ) : 20 );
 
 	// Brevo SMTP / OTP settings.
 	update_option( 'dxleda_smtp_host', sanitize_text_field( wp_unslash( $_POST['dxleda_smtp_host'] ?? '' ) ) );
-	update_option( 'dxleda_smtp_port', intval( $_POST['dxleda_smtp_port'] ?? 587 ) );
+	$dxleda_port = intval( $_POST['dxleda_smtp_port'] ?? 587 );
+	update_option( 'dxleda_smtp_port', ( $dxleda_port >= 1 && $dxleda_port <= 65535 ) ? $dxleda_port : 587 );
 	update_option( 'dxleda_smtp_username', sanitize_text_field( wp_unslash( $_POST['dxleda_smtp_username'] ?? '' ) ) );
 	// Only update password if a new value was actually submitted (non-empty).
 	// Stored encrypted at rest; decrypted only when sending mail.
@@ -37,7 +38,9 @@ if ( isset( $_POST['dxleda_save_settings'] ) && wp_verify_nonce( $dxleda_setting
 		$dxleda_new_pw = sanitize_text_field( wp_unslash( $_POST['dxleda_smtp_password'] ) );
 		update_option( 'dxleda_smtp_password', DXLEDA_OTP::encrypt_secret( $dxleda_new_pw ) );
 	}
-	update_option( 'dxleda_smtp_encryption', sanitize_text_field( wp_unslash( $_POST['dxleda_smtp_encryption'] ?? 'tls' ) ) );
+	// PHPMailer only understands these; anything else silently breaks sending.
+	$dxleda_enc = sanitize_text_field( wp_unslash( $_POST['dxleda_smtp_encryption'] ?? 'tls' ) );
+	update_option( 'dxleda_smtp_encryption', in_array( $dxleda_enc, array( 'tls', 'ssl', '' ), true ) ? $dxleda_enc : 'tls' );
 	update_option( 'dxleda_brevo_sender_name', sanitize_text_field( wp_unslash( $_POST['dxleda_brevo_sender_name'] ?? get_bloginfo( 'name' ) ) ) );
 	update_option( 'dxleda_brevo_sender_email', sanitize_email( wp_unslash( $_POST['dxleda_brevo_sender_email'] ?? '' ) ) );
 	update_option( 'dxleda_otp_enabled_forms', array_map( 'intval', (array) ( $_POST['dxleda_otp_enabled_forms'] ?? array() ) ) );

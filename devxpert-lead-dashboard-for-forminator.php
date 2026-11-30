@@ -1084,6 +1084,12 @@ class DevXpert_Lead_Dashboard {
 		$result = DXLEDA_OTP::send_otp( $email, $form_id );
 
 		if ( is_wp_error( $result ) ) {
+			// This endpoint is public: keep SMTP/PHPMailer details (host, auth
+			// errors) away from visitors and show them only to administrators.
+			if ( 'rate_limit' !== $result->get_error_code() && ! current_user_can( 'manage_options' ) ) {
+				wp_send_json_error( __( 'We could not send the verification code. Please try again later.', 'devxpert-lead-dashboard-for-forminator' ) );
+			}
+
 			wp_send_json_error( $result->get_error_message() );
 		}
 
