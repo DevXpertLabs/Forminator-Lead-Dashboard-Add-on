@@ -33,25 +33,28 @@ class DXLEDA_Feedback {
 			'source'     => $source,
 			'user_id'    => intval( $args['user_id'] ),
 			'feedback'   => sanitize_textarea_field( $args['feedback'] ),
-			'rating'     => sanitize_text_field( $args['rating'] ),
+			'rating'     => in_array( $args['rating'], array( 'positive', 'neutral', 'negative' ), true ) ? $args['rating'] : 'neutral',
 			'created_at' => current_time( 'mysql' ),
 		);
 
 		$result = $wpdb->insert( $table, $data );
 
 		if ( $result ) {
+			// Capture before log_activity() runs its own insert and overwrites it.
+			$feedback_id = (int) $wpdb->insert_id;
+
 			// Log activity.
 			DXLEDA_Leads::log_activity(
 				$args['entry_id'],
 				'feedback_added',
 				array(
-					'feedback_id' => $wpdb->insert_id,
+					'feedback_id' => $feedback_id,
 					'rating'      => $args['rating'],
 				),
 				$source
 			);
 
-			return $wpdb->insert_id;
+			return $feedback_id;
 		}
 
 		return false;

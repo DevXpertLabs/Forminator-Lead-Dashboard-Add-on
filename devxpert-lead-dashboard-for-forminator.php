@@ -83,7 +83,13 @@ class DevXpert_Lead_Dashboard {
 	public function check_dependencies() {
 		require_once DXLEDA_PLUGIN_DIR . 'includes/class-dxleda-sources.php';
 
-		if ( ! DXLEDA_Sources::available() ) {
+		// Check slugs only: available() builds translated labels, and calling
+		// __() this early (plugins_loaded) triggers a _doing_it_wrong notice
+		// on WordPress 6.7+.
+		$has_source = DXLEDA_Sources::is_available( DXLEDA_Sources::FORMINATOR )
+			|| DXLEDA_Sources::is_available( DXLEDA_Sources::CF7 );
+
+		if ( ! $has_source ) {
 			add_action( 'admin_notices', array( $this, 'dependency_missing_notice' ) );
 			return false;
 		}
