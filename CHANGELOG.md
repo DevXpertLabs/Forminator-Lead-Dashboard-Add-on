@@ -4,6 +4,36 @@ All notable changes to **DevXpert Lead Dashboard for Forminator & Contact Form 7
 The format is based on [Keep a Changelog](https://keepachangelog.com/); this project
 follows the version in the plugin header / `readme.txt` `Stable tag`.
 
+## [1.3.1] - Security and bug fixes
+
+### Security
+- **OTP guess limit.** `DXLEDA_OTP::verify_otp()` allowed unlimited guesses at a
+  6-digit code through the public `dxleda_verify_otp` endpoint. The code is now
+  burned after `GUESS_MAX` (5) wrong attempts, and codes are compared with
+  `hash_equals()`.
+- **Rate-limit bypass.** `get_client_ip()` trusted `CF-Connecting-IP`,
+  `X-Forwarded-For` and `X-Real-IP` first; all are client-controlled, so rotating
+  them defeated the per-IP send limit. It now uses `REMOTE_ADDR` by default.
+  Proxied sites opt in with the new `dxleda_client_ip_headers` filter, e.g.
+  `add_filter( 'dxleda_client_ip_headers', fn() => array( 'HTTP_CF_CONNECTING_IP', 'REMOTE_ADDR' ) );`
+- **Error detail leak.** `dxleda_send_otp` no longer returns PHPMailer/SMTP error
+  text to anonymous visitors; administrators still see it.
+
+### Fixed
+- `_load_textdomain_just_in_time` notice on WordPress 6.7+: `check_dependencies()`
+  no longer builds translated labels on `plugins_loaded`, and the Sales Admin role
+  is now created on `init`.
+- `DXLEDA_Feedback::add_feedback()` returned the activity-log insert ID instead
+  of the feedback row ID.
+- Unknown feedback ratings now fall back to `neutral`.
+
+### Changed
+- Settings validation: leads per page clamped to 10-100, SMTP port range-checked,
+  SMTP encryption allowlisted (`tls`, `ssl`, none).
+- Custom-table names pass through `esc_sql()`; direct queries on the plugin's own
+  tables carry justified `phpcs:ignore` comments. Plugin Check: no errors or warnings.
+- Em dashes replaced with hyphens in the readmes and code.
+
 ## [1.3.0] — Delete a lead
 
 ### Added

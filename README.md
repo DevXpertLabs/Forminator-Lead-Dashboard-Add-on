@@ -12,7 +12,7 @@
 | **Requires at least** | WordPress 5.0 |
 | **Tested up to** | WordPress 7.1 |
 | **Requires PHP** | 7.4 |
-| **Stable tag** | 1.3.0 |
+| **Stable tag** | 1.3.1 |
 | **License** | [GPLv2 or later](https://www.gnu.org/licenses/gpl-2.0.html) |
 
 *This guide is written in plain language for site owners and sales teams - no coding knowledge needed. Developers: see the [Developer Guide](docs/developer-guide.md).*
@@ -275,6 +275,15 @@ Yes - it's stored encrypted, not as plain text.
 ---
 
 ## Changelog
+
+### 1.3.1
+* Security: the email verification (OTP) code is now discarded after 5 wrong guesses, so it can no longer be guessed by trying every combination.
+* Security: the limit on how many verification emails one visitor can request now uses the real connection address instead of headers a visitor can fake. Sites behind Cloudflare or another proxy can use the new `dxleda_client_ip_headers` filter to trust their proxy's header.
+* Security: visitors no longer see SMTP server error details if a verification email fails to send. Administrators still do.
+* Fixed: a "translation loading was triggered too early" notice on WordPress 6.7 and later.
+* Fixed: adding a note to a lead returned the wrong ID, which could affect deleting a note you had just added.
+* Settings now reject out-of-range values for leads per page, SMTP port and SMTP encryption.
+* Passes the WordPress.org Plugin Check with no errors or warnings.
 
 ### 1.3.0
 * Added a **Delete** button to the All Leads list, so test submissions made while setting a form up can be removed instead of sitting in the list and skewing your totals.
