@@ -24,7 +24,7 @@ class DXLEDA_Feedback {
 	public static function add_feedback( $args ) {
 		global $wpdb;
 
-		$table = $wpdb->prefix . 'dxleda_feedback';
+		$table = esc_sql( $wpdb->prefix . 'dxleda_feedback' );
 
 		$source = DXLEDA_Sources::sanitize( isset( $args['source'] ) ? $args['source'] : '' );
 
@@ -37,6 +37,7 @@ class DXLEDA_Feedback {
 			'created_at' => current_time( 'mysql' ),
 		);
 
+		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery -- plugin-owned custom tables (or the form plugin's entry tables) have no WordPress API; lead data changes on every submission, so object caching would serve stale results.
 		$result = $wpdb->insert( $table, $data );
 
 		if ( $result ) {
@@ -69,9 +70,10 @@ class DXLEDA_Feedback {
 	public static function get_feedback( $entry_id, $source = DXLEDA_Sources::FORMINATOR ) {
 		global $wpdb;
 
-		$table = $wpdb->prefix . 'dxleda_feedback';
+		$table = esc_sql( $wpdb->prefix . 'dxleda_feedback' );
 
 		// phpcs:disable WordPress.DB.PreparedSQL.InterpolatedNotPrepared -- table name is built from $wpdb->prefix.
+		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- plugin-owned custom tables (or the form plugin's entry tables) have no WordPress API; lead data changes on every submission, so object caching would serve stale results.
 		$feedback = $wpdb->get_results(
 			$wpdb->prepare(
 				"SELECT f.*, u.display_name as user_name
@@ -97,9 +99,10 @@ class DXLEDA_Feedback {
 	public static function get_feedback_count( $entry_id, $source = DXLEDA_Sources::FORMINATOR ) {
 		global $wpdb;
 
-		$table = $wpdb->prefix . 'dxleda_feedback';
+		$table = esc_sql( $wpdb->prefix . 'dxleda_feedback' );
 
 		return intval(
+			// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- plugin-owned custom tables (or the form plugin's entry tables) have no WordPress API; lead data changes on every submission, so object caching would serve stale results.
 			$wpdb->get_var(
 				$wpdb->prepare(
 					// phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared -- table name is built from $wpdb->prefix.
@@ -129,10 +132,11 @@ class DXLEDA_Feedback {
 			return array();
 		}
 
-		$table        = $wpdb->prefix . 'dxleda_feedback';
+		$table        = esc_sql( $wpdb->prefix . 'dxleda_feedback' );
 		$placeholders = implode( ',', array_fill( 0, count( $entry_ids ), '%d' ) );
 
 		// phpcs:disable WordPress.DB.PreparedSQL.InterpolatedNotPrepared -- table name from $wpdb->prefix; IN() placeholders are built from a count and bound via prepare().
+		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- plugin-owned custom tables (or the form plugin's entry tables) have no WordPress API; lead data changes on every submission, so object caching would serve stale results.
 		$rows = $wpdb->get_results(
 			$wpdb->prepare(
 				"SELECT entry_id, COUNT(*) AS c FROM $table
@@ -160,8 +164,9 @@ class DXLEDA_Feedback {
 	public static function get_feedback_owner( $feedback_id ) {
 		global $wpdb;
 
-		$table = $wpdb->prefix . 'dxleda_feedback';
+		$table = esc_sql( $wpdb->prefix . 'dxleda_feedback' );
 
+		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- plugin-owned custom tables (or the form plugin's entry tables) have no WordPress API; lead data changes on every submission, so object caching would serve stale results.
 		$user_id = $wpdb->get_var(
 			$wpdb->prepare(
 				// phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared -- table name is built from $wpdb->prefix.
@@ -181,9 +186,10 @@ class DXLEDA_Feedback {
 	public static function delete_feedback( $feedback_id ) {
 		global $wpdb;
 
-		$table = $wpdb->prefix . 'dxleda_feedback';
+		$table = esc_sql( $wpdb->prefix . 'dxleda_feedback' );
 
 		// Get the lead reference before deleting.
+		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- plugin-owned custom tables (or the form plugin's entry tables) have no WordPress API; lead data changes on every submission, so object caching would serve stale results.
 		$row = $wpdb->get_row(
 			$wpdb->prepare(
 				// phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared -- table name is built from $wpdb->prefix.
@@ -192,6 +198,7 @@ class DXLEDA_Feedback {
 			)
 		);
 
+		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- plugin-owned custom tables (or the form plugin's entry tables) have no WordPress API; lead data changes on every submission, so object caching would serve stale results.
 		$result = $wpdb->delete( $table, array( 'id' => $feedback_id ) );
 
 		if ( $result && $row ) {
@@ -218,7 +225,7 @@ class DXLEDA_Feedback {
 	public static function update_feedback( $feedback_id, $args ) {
 		global $wpdb;
 
-		$table = $wpdb->prefix . 'dxleda_feedback';
+		$table = esc_sql( $wpdb->prefix . 'dxleda_feedback' );
 
 		$data = array();
 
@@ -234,6 +241,7 @@ class DXLEDA_Feedback {
 			return false;
 		}
 
+		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- plugin-owned custom tables (or the form plugin's entry tables) have no WordPress API; lead data changes on every submission, so object caching would serve stale results.
 		return $wpdb->update( $table, $data, array( 'id' => $feedback_id ) ) !== false;
 	}
 
@@ -268,10 +276,11 @@ class DXLEDA_Feedback {
 	public static function get_stats( $days = 30 ) {
 		global $wpdb;
 
-		$table     = $wpdb->prefix . 'dxleda_feedback';
+		$table     = esc_sql( $wpdb->prefix . 'dxleda_feedback' );
 		$date_from = gmdate( 'Y-m-d', strtotime( "-{$days} days" ) );
 
 		// phpcs:disable WordPress.DB.PreparedSQL.InterpolatedNotPrepared -- table name is built from $wpdb->prefix.
+		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- plugin-owned custom tables (or the form plugin's entry tables) have no WordPress API; lead data changes on every submission, so object caching would serve stale results.
 		$stats = $wpdb->get_results(
 			$wpdb->prepare(
 				"SELECT rating, COUNT(*) as count

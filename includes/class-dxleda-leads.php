@@ -35,7 +35,7 @@ class DXLEDA_Leads {
 				continue;
 			}
 
-			$table = DXLEDA_Sources::entries_table( $slug );
+			$table = esc_sql( DXLEDA_Sources::entries_table( $slug ) );
 
 			if ( ! $table ) {
 				continue;
@@ -103,7 +103,7 @@ class DXLEDA_Leads {
 			);
 		}
 
-		$table_status = $wpdb->prefix . 'dxleda_lead_status';
+		$table_status = esc_sql( $wpdb->prefix . 'dxleda_lead_status' );
 
 		// Base query.
 		$query = "SELECT e.*,
@@ -292,7 +292,7 @@ class DXLEDA_Leads {
 			return array();
 		}
 
-		$table_meta = DXLEDA_Sources::meta_table( DXLEDA_Sources::sanitize( $source ) );
+		$table_meta = esc_sql( DXLEDA_Sources::meta_table( DXLEDA_Sources::sanitize( $source ) ) );
 		if ( ! $table_meta ) {
 			return array();
 		}
@@ -300,6 +300,7 @@ class DXLEDA_Leads {
 		$placeholders = implode( ',', array_fill( 0, count( $entry_ids ), '%d' ) );
 
 		// phpcs:disable WordPress.DB.PreparedSQL.InterpolatedNotPrepared, WordPress.DB.PreparedSQLPlaceholders.UnfinishedPrepare -- table name from $wpdb->prefix; IN() placeholders are built from a count and bound via prepare().
+		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- plugin-owned custom tables (or the form plugin's entry tables) have no WordPress API; lead data changes on every submission, so object caching would serve stale results.
 		$rows = $wpdb->get_results(
 			$wpdb->prepare(
 				"SELECT entry_id, meta_key, meta_value FROM $table_meta WHERE entry_id IN ($placeholders)",
@@ -326,7 +327,7 @@ class DXLEDA_Leads {
 	private static function lookup_form_id( $entry_id, $source ) {
 		global $wpdb;
 
-		$table = DXLEDA_Sources::entries_table( $source );
+		$table = esc_sql( DXLEDA_Sources::entries_table( $source ) );
 
 		// No table for the source, or its form plugin (and therefore its
 		// entries table) is absent - nothing to look up.
@@ -334,7 +335,7 @@ class DXLEDA_Leads {
 			return 0;
 		}
 
-        // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared -- table name from trusted prefix; entry_id bound via prepare().
+        // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared, WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- table name from trusted prefix; entry_id bound via prepare().
 		return (int) $wpdb->get_var(
 			$wpdb->prepare(
 				// phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared -- table name is built from $wpdb->prefix.
@@ -363,9 +364,10 @@ class DXLEDA_Leads {
 
 		$source   = DXLEDA_Sources::sanitize( $source );
 		$entry_id = (int) $entry_id;
-		$table    = $wpdb->prefix . 'dxleda_lead_status';
+		$table    = esc_sql( $wpdb->prefix . 'dxleda_lead_status' );
 
 		// Check if record exists.
+		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- plugin-owned custom tables (or the form plugin's entry tables) have no WordPress API; lead data changes on every submission, so object caching would serve stale results.
 		$exists = $wpdb->get_var(
 			$wpdb->prepare(
 				// phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared -- table name is built from $wpdb->prefix.
@@ -392,6 +394,7 @@ class DXLEDA_Leads {
 		}
 
 		if ( $exists ) {
+			// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- plugin-owned custom tables (or the form plugin's entry tables) have no WordPress API; lead data changes on every submission, so object caching would serve stale results.
 			$result = $wpdb->update(
 				$table,
 				$data,
@@ -405,6 +408,7 @@ class DXLEDA_Leads {
 			$data['source']     = $source;
 			$data['form_id']    = self::lookup_form_id( $entry_id, $source );
 			$data['created_at'] = current_time( 'mysql' );
+			// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery -- plugin-owned custom tables (or the form plugin's entry tables) have no WordPress API; lead data changes on every submission, so object caching would serve stale results.
 			$result             = $wpdb->insert( $table, $data );
 		}
 
@@ -441,11 +445,12 @@ class DXLEDA_Leads {
 			return null;
 		}
 
-		$table_status = $wpdb->prefix . 'dxleda_lead_status';
+		$table_status = esc_sql( $wpdb->prefix . 'dxleda_lead_status' );
 
 		// Table names come from $wpdb->prefix and our own source constants;
 		// entry_id is bound via prepare().
 		// phpcs:disable WordPress.DB.PreparedSQL.InterpolatedNotPrepared, PluginCheck.Security.DirectDB.UnescapedDBParameter
+		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- plugin-owned custom tables (or the form plugin's entry tables) have no WordPress API; lead data changes on every submission, so object caching would serve stale results.
 		$entry = $wpdb->get_row(
 			$wpdb->prepare(
 				"SELECT e.*,
@@ -559,7 +564,7 @@ class DXLEDA_Leads {
 			);
 		}
 
-		$table_status = $wpdb->prefix . 'dxleda_lead_status';
+		$table_status = esc_sql( $wpdb->prefix . 'dxleda_lead_status' );
 		$date_from    = gmdate( 'Y-m-d', strtotime( "-{$days} days" ) );
 
 		// Table names come from $wpdb->prefix and our own source constants;
@@ -761,8 +766,9 @@ class DXLEDA_Leads {
 	public static function log_activity( $entry_id, $action, $details = array(), $source = DXLEDA_Sources::FORMINATOR ) {
 		global $wpdb;
 
-		$table = $wpdb->prefix . 'dxleda_activity_log';
+		$table = esc_sql( $wpdb->prefix . 'dxleda_activity_log' );
 
+		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery -- plugin-owned custom tables (or the form plugin's entry tables) have no WordPress API; lead data changes on every submission, so object caching would serve stale results.
 		return $wpdb->insert(
 			$table,
 			array(
@@ -852,9 +858,10 @@ class DXLEDA_Leads {
 	public static function get_activity( $entry_id, $source = DXLEDA_Sources::FORMINATOR ) {
 		global $wpdb;
 
-		$table = $wpdb->prefix . 'dxleda_activity_log';
+		$table = esc_sql( $wpdb->prefix . 'dxleda_activity_log' );
 
 		// phpcs:disable WordPress.DB.PreparedSQL.InterpolatedNotPrepared -- table name is built from $wpdb->prefix.
+		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- plugin-owned custom tables (or the form plugin's entry tables) have no WordPress API; lead data changes on every submission, so object caching would serve stale results.
 		$rows = $wpdb->get_results(
 			$wpdb->prepare(
 				"SELECT a.action, a.details, a.created_at, u.display_name AS user_name
@@ -879,7 +886,7 @@ class DXLEDA_Leads {
 	public static function clear_activity_log() {
 		global $wpdb;
 
-		$table = $wpdb->prefix . 'dxleda_activity_log';
+		$table = esc_sql( $wpdb->prefix . 'dxleda_activity_log' );
 
         // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.NotPrepared -- deleting all rows from a plugin-owned table; name from trusted prefix.
 		return (int) $wpdb->query( 'DELETE FROM `' . esc_sql( $table ) . '`' );
@@ -894,7 +901,7 @@ class DXLEDA_Leads {
 	public static function reset_all_statuses() {
 		global $wpdb;
 
-		$table = $wpdb->prefix . 'dxleda_lead_status';
+		$table = esc_sql( $wpdb->prefix . 'dxleda_lead_status' );
 
         // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.NotPrepared -- deleting all rows from a plugin-owned table; name from trusted prefix.
 		return (int) $wpdb->query( 'DELETE FROM `' . esc_sql( $table ) . '`' );
@@ -913,11 +920,12 @@ class DXLEDA_Leads {
 	public static function assign_lead( $entry_id, $form_id, $user_id, $source = DXLEDA_Sources::FORMINATOR ) {
 		global $wpdb;
 
-		$table    = $wpdb->prefix . 'dxleda_lead_status';
+		$table    = esc_sql( $wpdb->prefix . 'dxleda_lead_status' );
 		$entry_id = intval( $entry_id );
 		$user_id  = intval( $user_id );
 		$source   = DXLEDA_Sources::sanitize( $source );
 
+		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- plugin-owned custom tables (or the form plugin's entry tables) have no WordPress API; lead data changes on every submission, so object caching would serve stale results.
 		$exists = $wpdb->get_var(
 			$wpdb->prepare(
 				// phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared -- table name is built from $wpdb->prefix.
@@ -928,6 +936,7 @@ class DXLEDA_Leads {
 		);
 
 		if ( $exists ) {
+			// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- plugin-owned custom tables (or the form plugin's entry tables) have no WordPress API; lead data changes on every submission, so object caching would serve stale results.
 			$result = $wpdb->update(
 				$table,
 				array(
@@ -940,6 +949,7 @@ class DXLEDA_Leads {
 				)
 			);
 		} else {
+			// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery -- plugin-owned custom tables (or the form plugin's entry tables) have no WordPress API; lead data changes on every submission, so object caching would serve stale results.
 			$result = $wpdb->insert(
 				$table,
 				array(
@@ -1007,6 +1017,7 @@ class DXLEDA_Leads {
 
 		// Purge the plugin's own rows for this lead.
 		foreach ( array( 'dxleda_lead_status', 'dxleda_feedback', 'dxleda_activity_log' ) as $suffix ) {
+			// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- plugin-owned custom tables (or the form plugin's entry tables) have no WordPress API; lead data changes on every submission, so object caching would serve stale results.
 			$wpdb->delete(
 				$wpdb->prefix . $suffix,
 				array(
@@ -1063,7 +1074,7 @@ class DXLEDA_Leads {
 	private static function delete_cf7_entry( $entry_id ) {
 		global $wpdb;
 
-		$table = DXLEDA_Sources::entries_table( DXLEDA_Sources::CF7 );
+		$table = esc_sql( DXLEDA_Sources::entries_table( DXLEDA_Sources::CF7 ) );
 
 		// $wpdb->delete() reports 0, not false, when nothing matched, so the row is
 		// looked up first to tell "deleted" apart from "was never there".

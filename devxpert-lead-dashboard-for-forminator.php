@@ -207,7 +207,12 @@ class DevXpert_Lead_Dashboard {
 	 */
 	public function setup_roles() {
 		require_once DXLEDA_PLUGIN_DIR . 'includes/class-dxleda-roles.php';
-		DXLEDA_Roles::setup();
+
+		// The role's display name is translated, so creating it must wait for
+		// init: calling __() on plugins_loaded triggers a _doing_it_wrong
+		// notice on WordPress 6.7+ whenever the role is missing (fresh install,
+		// DB restore). The class itself stays loaded here for early callers.
+		add_action( 'init', array( 'DXLEDA_Roles', 'setup' ), 0 );
 	}
 
 	/**
